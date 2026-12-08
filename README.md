@@ -10,7 +10,7 @@ Apuntes de estudio en español del curso gratuito de Linux Foundation Education 
 |---|---|---|
 | 1 | [Introducción](capitulos/01-introduccion.md) | ✅ |
 | 2 | [Conceptos de IA](capitulos/02-conceptos-ia.md) | ✅ |
-| 3 | Decidir enfoques | ⏳ |
+| 3 | [Decidir enfoques](capitulos/03-decidir-enfoques.md) | ✅ |
 | 4 | Prepararse para encontrar y corregir | ⏳ |
 | 5 | Del descubrimiento a la remediación | ⏳ |
 | 6 | Prevenir vulnerabilidades futuras | ⏳ |
