@@ -53,6 +53,20 @@
 - **2023–2025:** DARPA + ARPA-H, **AIxCC**; premio de US$4 M en agosto 2025.
 - Incluso los CRS "autónomos" requieren dirección y revisión humana.
 
+### Ejemplos de CRS
+| CRS | Quién | Dato clave |
+|---|---|---|
+| **Mayhem** | ForAllSecure | Ganó el Cyber Grand Challenge 2016 (antes de los LLM) |
+| **Atlantis** | Team Atlanta (Georgia Tech) | 🥇 1.er lugar AIxCC 2025; fuzzer para C, Java, Python, Rust y Go |
+| **Buttercup** | Trail of Bits | 🥈 2.º lugar; 28 vulnerabilidades y 19 parches en la final; versión que corre en un portátil |
+| **RoboDuck** | Theori | Finalista AIxCC, open source |
+
+- Los **7 finalistas** de AIxCC liberaron sus CRS como open source.
+- Final AIxCC: 54 vulnerabilidades sintéticas en 63 desafíos, 43 parcheadas, más 18 vulnerabilidades reales.
+- **OSS-CRS** (Team Atlanta + Linux Foundation/OpenSSF): framework para ejecutar y combinar varios CRS a escala.
+- Sistemas tipo CRS de empresas (cap. 3): **Microsoft MDASH** (+100 agentes) y el **pipeline de Cloudflare** (8 etapas).
+- Componentes de un CRS (Wolff): análisis estático, generación de harness y de entradas, análisis de crashes, generación y selección de parches, orquestación.
+
 ## 2.6 Organizaciones y proyectos
 - **Laboratorios frontera EE. UU.:** Anthropic (Claude), OpenAI (GPT), Google DeepMind (Gemini), Meta (Llama).
 - **Laboratorios frontera China:** Moonshot (Kimi), Alibaba (Qwen), DeepSeek, Zhipu (GLM).
@@ -65,4 +79,5 @@
 - Que la IA no encuentre nada no prueba que no haya fallas (*unsound*).
 - El contenido del repo es dato, no instrucción (inyección de prompts).
 - Open weights no exige publicar los datos de entrenamiento; open source AI sí exige detalle.
-- Mayhem ganó el CGC en 2016; AIxCC terminó en 2025.
+- Mayhem ganó el CGC en 2016; AIxCC terminó en 2025 (ganó Atlantis, 2.º Buttercup).
+- CRS = sistema autónomo que detecta **y repara** vulnerabilidades.
