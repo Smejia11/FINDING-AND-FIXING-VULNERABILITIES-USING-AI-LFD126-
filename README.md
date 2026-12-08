@@ -1,0 +1,16 @@
+# LFD126 – Finding and Fixing Vulnerabilities Using AI (apuntes)
+
+Apuntes de estudio en español del curso gratuito de Linux Foundation Education + OpenSSF.
+
+- Curso: https://training.linuxfoundation.org/training/finding-and-fixing-vulnerabilities-using-ai-lfd126/
+- Guía base (OpenSSF): https://best.openssf.org/Finding-and-Fixing-Vulnerabilities-Using-AI/
+
+## Contenido
+| Capítulo | Tema | Estado |
+|---|---|---|
+| 1 | [Introducción](capitulos/01-introduccion.md) | ✅ |
+| 2 | Conceptos de IA | ⏳ |
+| 3 | Decidir enfoques | ⏳ |
+| 4 | Prepararse para encontrar y corregir | ⏳ |
+| 5 | Del descubrimiento a la remediación | ⏳ |
+| 6 | Prevenir vulnerabilidades futuras | ⏳ |
