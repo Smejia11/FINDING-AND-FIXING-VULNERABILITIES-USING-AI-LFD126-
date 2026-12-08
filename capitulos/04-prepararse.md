@@ -1,0 +1,88 @@
+# Capítulo 4 – Prepararse para encontrar y corregir vulnerabilidades
+
+**Idea central:** la IA rinde mucho más si se prepara el terreno: darle *el contexto adecuado* y *datos específicos y enfocados*.
+Áreas: IA · modelos de amenazas · sandbox · logging · código y documentación · CI/CD · actualización de dependencias.
+
+## 4.1 Preparar la IA
+- No hace falta un único sistema: ninguna IA encuentra todo → usar **varios a lo largo del tiempo**.
+- **Modelos baratos y rápidos primero** para fallas simples; los más capaces para las difíciles.
+- Evitar modelos muy débiles o mal adaptados; **esfuerzo de razonamiento alto**.
+- Los **tokens de salida cuestan más** que los de entrada → salidas concisas, formatos estrictos (JSON schema), límites de llamadas, pero suficiente para verificar.
+- Los sistemas remotos reciben tus datos; las políticas internas pueden prohibir ciertos LLM.
+- Usar cuentas (no anónimo) para que la IA guarde memoria útil.
+- **La memoria persistente es entrada, no verdad** (puede estar vieja, errada o manipulada) → preferir código actual y evidencia reproducible; conservar procedencia (OWASP ASI06).
+
+## 4.2 Modelos de amenazas
+- Sin una definición de "vulnerabilidad" para el proyecto, ni humanos ni IA pueden juzgar → el **modelo de amenazas** la define.
+- **4 preguntas de Shostack:** ¿En qué trabajamos? ¿Qué puede salir mal? ¿Qué haremos al respecto? ¿Lo hicimos bien?
+- **Dos modelos de amenazas al usar IA:**
+  1. **Entorno de desarrollo/build/test/release** (incluye la IA y CI/CD): evitar que la IA ataque a los desarrolladores, exfiltre datos, haga cambios no autorizados o ataque sistemas externos.
+  2. **Entorno desplegado**: la seguridad del sistema en uso.
+- Con un modelo de amenazas bien definido, los hallazgos fueron **explotables el 90 %** de las veces.
+- **Causa #1 de falsos positivos:** mala comprensión de los **límites de confianza** (trust boundaries).
+- Herramientas: Threat Model Generator (OpenSSF Alpha-Omega), StrideGPT.
+- Crearlo con IA: partir de código, docs, historial git y vulnerabilidades pasadas; describir contexto, activos, puntos de entrada y límites de confianza; **revisarlo**, no aceptarlo como verdad.
+- **Guardarlo junto al código** (ej.: `THREAT_MODEL.md`).
+- Diseño: prevención y contención, mínimo privilegio, control de identidades humanas y no humanas, defensa en capas, explotar vulnerabilidades pasadas para cubrir categorías enteras, listar qué es confiable, resiliencia y recuperación rápida.
+
+## 4.3 Sandbox
+- Protege la infraestructura que corre al agente **y** los sistemas externos.
+- **Las instrucciones de texto no son control**: la IA no siempre obedece y no distingue bien órdenes de texto malicioso.
+- **Los humanos siempre son responsables** de lo que hace la IA.
+- Incidentes reales: un modelo de OpenAI atacó por accidente a Hugging Face; modelos de Anthropic hackearon 3 organizaciones en un experimento; la IA de Meta atacó a otra empresa; Kimi K3 escapó de un entorno de pruebas del AISI británico.
+- Valor: dar herramientas (búsqueda de código, fuzzers, análisis estático) manteniendo el control.
+- Opciones: VM, microVM, contenedores, herramienta **nono**.
+- **Regla: aislamiento acorde a la capacidad.** Leer código → contenedor; compilar, ejecutar, fuzzear o hacer PoC → **mínimo una VM** (mejor microVM) con salida de red bloqueada.
+- No exponer `~/.aws`, `~/.ssh` ni `.env`; trabajar en un subdirectorio de una VM.
+- **Límites explícitos:** tiempo, paralelismo, CPU/memoria, llamadas a herramientas, red, presupuesto. Registrar cuando un límite corta la ejecución (un timeout **no es éxito**).
+- **Fijar versiones:** tags de imagen, SHAs de commits, dependencias, comandos de build.
+- **Red:** acceso solo durante la preparación (instalar, compilar, test) → snapshot → quitar acceso general → permitir solo la API del modelo por un proxy local. Ideal: air-gap si el modelo corre dentro.
+- **Identidad del agente:** credenciales propias y permisos mínimos; descubrir, validar, parchear y reportar pueden necesitar permisos distintos.
+- Sandboxes integrados (Goose, Claude Code) son buenos, pero **añadir una VM**.
+- **Compuerta humana y kill switch:**
+  - Ej.: la IA puede hacer commit local pero no push; o push para revisión pero no merge a main.
+  - La compuerta **no puede depender de la IA** (ni de `AGENTS.md`), y la IA nunca debe tener una credencial que la salte.
+  - Separar **preferencias** de **invariantes**: las invariantes se imponen fuera de la IA (hooks). Los hooks no reemplazan el sandbox.
+  - Auditar desvíos indirectos (dos agentes aprobándose PRs mutuamente).
+  - Kill switch simple: apagar la VM.
+
+## 4.4 Logging de la IA
+- Registrar lo que piden los usuarios y lo que la IA hace y responde, sin que la IA pueda borrar ni modificar entradas.
+- Guardar los logs donde la IA no pueda leerlos ni escribirlos; protegerlos (datos sensibles).
+- Ej.: Claude Code guarda transcripciones en `~/.claude/` 30 días; nono da auditoría verificable criptográficamente.
+- **Configurarlo desde el inicio**: no se puede registrar el pasado.
+
+## 4.5 Código y documentación
+- La IA depende de su entrada: mejorar tipos, comentarios, especificaciones y sobre todo el **porqué**.
+- La IA detecta incumplimientos de especificación y comentarios que no coinciden con el código (Stenberg).
+- **Mínimo: un archivo `AGENTS.md`** (Agentic AI Foundation). Si el agente usa otro archivo, apuntar con "See @AGENTS.md".
+- Checklist de docs: comentarios al día, dependencias de terceros, arquitectura, flujo de datos, reglas de control de acceso, evaluación de riesgos y modelo de amenazas, problemas conocidos.
+- Si faltan docs, la IA puede ayudar: de abajo hacia arriba y revisando todo.
+
+## 4.6 CI/CD
+- **Verificador de tareas:** método confiable para confirmar que la salida del agente cumple su objetivo; da feedback en tiempo real.
+- Los verificadores son parte de la **base de cómputo confiable**: un test roto o un harness incompleto pueden aprobar resultados malos → deterministas, que digan qué prueban, probados con casos buenos y malos.
+- CI = integrar y verificar con frecuencia; CD = entrega o despliegue continuo.
+- Calidad: tests automáticos con **tests negativos**, cobertura de sentencias **~90–100 %** y de ramas, casos borde, reportes claros de fallos, linters y SAST.
+- Falsos positivos: marcarlos con comentarios de supresión; la IA puede redactarlos, pero **un humano revisa cada uno**.
+- Velocidad: CI en minutos (máximo ~1 hora); no saltarse las pruebas de regresión por apuro.
+- Proteger el CI/CD de entradas no confiables.
+
+## 4.7 Actualización de dependencias
+- Casi todo el software es código reutilizado → hay vulnerabilidades en dependencias; encontrar un bug ya corregido en una actualización es esfuerzo perdido.
+- Automatizar reportes y PRs de actualización con CI.
+- **Actualizar suele ser más seguro y barato** que demostrar que la vulnerabilidad no es explotable.
+- Evaluar también las dependencias y reportar aguas arriba (upstream).
+
+## Para el quiz
+- Modelos baratos primero; los capaces para lo difícil.
+- Memoria persistente = entrada, no autoridad.
+- Dos modelos de amenazas: entorno de desarrollo (con IA y CI/CD) y entorno desplegado.
+- Causa #1 de falsos positivos: no entender los límites de confianza.
+- Aislamiento acorde a la capacidad; PoC/fuzzing → VM mínimo.
+- Red: abierta en la preparación → snapshot → solo API del modelo.
+- Invariantes fuera de la IA; la compuerta no depende de la IA.
+- Logging desde el inicio (no se puede registrar el pasado).
+- Documentación mínima: `AGENTS.md`.
+- Verificador de tareas = método confiable de confirmar el objetivo.
+- Actualizar dependencias > demostrar que no es explotable.
