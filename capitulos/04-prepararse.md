@@ -181,6 +181,15 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Desplegar rápido: pipeline continuo "de la señal al contexto y a la acción con mínima demora" (CrowdStrike).
 - Si el CI/CD recibe información de usuarios no confiables (incluido un agente de IA revisando propuestas), hay que protegerlo → se ve en "Evaluar merge/pull requests".
 
+### Quiz (CI/CD)
+**4.8** — ¿Qué es un "verificador de tareas" (*task verifier*)?
+- a) Una persona que relee manualmente cada línea de código generado por IA.
+- b) Una herramienta que solo busca violaciones de licencias open source.
+- c) Un modelo de IA aparte que se usa únicamente para escribir documentación.
+- d) Un método confiable para confirmar si la salida de un agente logra su objetivo.
+
+<details><summary>Respuesta</summary>d)</details>
+
 ## 4.7 Actualización de dependencias
 - Casi todo el software es código reutilizado → hay vulnerabilidades en dependencias; encontrar un bug ya corregido en una actualización es esfuerzo perdido.
 - Automatizar reportes y PRs de actualización con CI.
