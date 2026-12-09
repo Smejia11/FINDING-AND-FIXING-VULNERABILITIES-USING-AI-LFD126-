@@ -155,6 +155,15 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - AGENTS.md: soportado desde el inicio por OpenAI Codex y Google Gemini; Claude Code antes solo leía CLAUDE.md. Objetivo: instrucciones para agentes en **un solo lugar portable**.
 - "Quienes siempre escribieron documentación meticulosa ahora cosechan nuevos beneficios" (Dominus, 2026).
 
+### Quiz (documentación)
+**4.7** — ¿Qué se recomienda como paso mínimo para preparar la documentación para el análisis con IA?
+- a) Incluir un archivo "AGENTS.md" que describa el proyecto para los agentes.
+- b) Eliminar todos los comentarios del código para reducir el ruido.
+- c) Convertir toda la documentación del proyecto a formato de video.
+- d) Guardar toda la documentación como salida binaria compilada.
+
+<details><summary>Respuesta</summary>a)</details>
+
 ## 4.6 CI/CD
 - **Verificador de tareas:** método confiable para confirmar que la salida del agente cumple su objetivo; da feedback en tiempo real.
 - Los verificadores son parte de la **base de cómputo confiable**: un test roto o un harness incompleto pueden aprobar resultados malos → deterministas, que digan qué prueban, probados con casos buenos y malos.
