@@ -84,6 +84,20 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - **Red:** acceso solo durante la preparación (instalar, compilar, test) → snapshot → quitar acceso general → permitir solo la API del modelo por un proxy local. Ideal: air-gap si el modelo corre dentro.
 - **Identidad del agente:** credenciales propias y permisos mínimos; descubrir, validar, parchear y reportar pueden necesitar permisos distintos.
 - Sandboxes integrados (Goose, Claude Code) son buenos, pero **añadir una VM**.
+
+### Implementar sandboxes (detalle)
+- **Analogía:** un robot que lee un libro solo necesita un cuarto tranquilo; un robot con herramientas eléctricas necesita un cuarto mucho más seguro.
+- Escala de capacidades (cada una exige más control): leer código → modificarlo/compilarlo → ejecutar programas → fuzzing → crear o ejecutar una PoC.
+- **Los contenedores solos son relativamente débiles**: sirven para un agente que solo lee código.
+- Una **PoC es un ataque funcional**: no quieres que la IA ataque producción ni sistemas ajenos.
+- Las VM con gran superficie de ataque también pueden romperse; las **microVM (ej.: Firecracker)** son más fuertes.
+- Agregar capas de aislamiento extra para reducir la probabilidad de escape.
+- Los límites de ejecución reducen ejecuciones descontroladas, hacen predecibles los costos y facilitan reproducir (OWASP LLM10).
+- Fijar todo y tener **caché local** para que el build no necesite red; contenedor duradero reutilizable entre ciclos.
+- Air-gap (sin red) es lo ideal si el modelo corre dentro del sandbox.
+- Cargar el snapshot al inicio de cada ejecución → todas parten de un estado limpio igual.
+- **Sin PoC:** sandbox menos fuerte, pero mucho más tiempo de validación.
+- Agentes como **principales de software distintos**, no heredando toda la autoridad del humano; separar roles mejora la **atribución y auditabilidad** (NIST, OWASP Top 10 Agentic 2026).
 - **Compuerta humana y kill switch:**
   - Ej.: la IA puede hacer commit local pero no push; o push para revisión pero no merge a main.
   - La compuerta **no puede depender de la IA** (ni de `AGENTS.md`), y la IA nunca debe tener una credencial que la salte.
