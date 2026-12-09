@@ -172,6 +172,14 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Falsos positivos: marcarlos con comentarios de supresión; la IA puede redactarlos, pero **un humano revisa cada uno**.
 - Velocidad: CI en minutos (máximo ~1 hora); no saltarse las pruebas de regresión por apuro.
 - Proteger el CI/CD de entradas no confiables.
+- Tener un CI/CD robusto **antes** de dejar que la IA cambie código. La IA rinde mejor cuando puede **comprobar su propio trabajo** con otra herramienta (verificador) e iterar hasta lograrlo (Anthropic).
+- Un proceso que depende de que alguien **recuerde probar** o de pruebas manuales no aguanta el volumen actual de vulnerabilidades y fixes.
+- **Tests negativos** = verificar que lo que **no** debe pasar no pasa.
+- Reportes de fallo útiles: qué test falló, resultado esperado y resultado real (no solo "test failed").
+- **La velocidad importa:** no basta con conocer la vulnerabilidad; hay que desplegar el fix antes de que la exploten.
+- "Si las pruebas de regresión tardan un día, no puedes cumplir un SLA de dos horas sin saltártelas, y los bugs que publicas al saltártelas suelen ser peores que los que querías parchear" (Bourzikas). Solución: **paralelizar**; pensar en minutos, como mucho una hora. Si CI tarda demasiado, se vuelve el cuello de botella (más difícil en OT / dispositivos físicos, pero el principio aplica).
+- Desplegar rápido: pipeline continuo "de la señal al contexto y a la acción con mínima demora" (CrowdStrike).
+- Si el CI/CD recibe información de usuarios no confiables (incluido un agente de IA revisando propuestas), hay que protegerlo → se ve en "Evaluar merge/pull requests".
 
 ## 4.7 Actualización de dependencias
 - Casi todo el software es código reutilizado → hay vulnerabilidades en dependencias; encontrar un bug ya corregido en una actualización es esfuerzo perdido.
