@@ -25,7 +25,52 @@
 - **Guardarlo junto al código** (ej.: `THREAT_MODEL.md`).
 - Diseño: prevención y contención, mínimo privilegio, control de identidades humanas y no humanas, defensa en capas, explotar vulnerabilidades pasadas para cubrir categorías enteras, listar qué es confiable, resiliencia y recuperación rápida.
 
+### Límites de confianza (trust boundaries), explicado
+Un **límite de confianza** es la línea donde los datos pasan de una zona que no controlas a una que sí.
+
+```
+[Usuario de internet] ──req.body──▶ [Tu API] ──▶ [MongoDB]
+      ❌ no confiable          ▲ límite de confianza
+[.env / config del admin] ──▶ [Tu API]
+      ✅ confiable
+```
+
+- `new RegExp(process.env.ALLOWED_PATTERN)` → solo lo define el admin → **no explotable** (si la IA lo reporta, es falso positivo).
+- `new RegExp(req.query.pattern)` → lo controla el atacante → **vulnerabilidad real** (ReDoS).
+- Sin saber **quién controla cada dato**, la IA no distingue un bug alcanzable de uno inofensivo → por eso el modelo de amenazas debe listar qué es confiable.
+- Conecta con Cloudflare (cap. 3): "¿es un bug?" ≠ "¿puede un atacante alcanzarlo?".
+
+### Otras ideas de la sección
+- "La IA y los contribuidores externos tienen más éxito si el proyecto comparte cómo desea que se use el software, en qué escenarios desplegarlo y qué problemas conoce" (Aniszczyk, Robinson y Wheeler, 2026).
+- Usuario de Mythos Preview: necesita prompts precisos, modelos de amenazas explícitos e infraestructura de validación.
+- Sin contexto suficiente, las recomendaciones de la IA pueden no cumplir requisitos, incluidos los regulatorios.
+- Crear el modelo con IA (Yan y Dattani): darle lo que recibiría **un ingeniero de seguridad nuevo en su primer día** (arquitectura, wikis, puntos de entrada, historial git, vulnerabilidades pasadas) → pedir contexto, activos, puntos de entrada y límites de confianza → **agrupar bugs pasados** en clases de vulnerabilidad → documentar qué importa y qué no, y por qué.
+
+### Quizzes
+**4.3** — Según "Using LLMs to secure source code", ¿qué pasó cuando la IA analizó sistemas con modelos de amenazas bien definidos?
+- a) Encontró menos vulnerabilidades porque el modelo de amenazas le decía que omitiera la mayor parte del código.
+- b) Sus hallazgos fueron con mucha más frecuencia vulnerabilidades reales y explotables, en vez de falsos positivos.
+- c) Ya no necesitó sandbox, porque el modelo de amenazas limitaba sus acciones.
+- d) Dejó de producir falsos positivos, así que la revisión humana ya no era necesaria.
+
+<details><summary>Respuesta</summary>b) — explotables el 90 % de las veces.</details>
+
+**4.4** — ¿Cuál es la causa más común de falsos positivos en los reportes de vulnerabilidades hechos con IA?
+- a) Datos de entrenamiento desactualizados.
+- b) Poca memoria en la máquina durante el análisis.
+- c) Usar un modelo open-weight en vez de uno cerrado.
+- d) Que el modelo no entienda bien los límites de confianza del sistema.
+
+<details><summary>Respuesta</summary>d)</details>
+
 ## 4.3 Sandbox
+- "Sin sandbox, el agente puede **pasarse del objetivo** y hacer algo inesperado" (Yan y Dattani, 2026).
+- **Chatbot vs. agente:** un chatbot no necesita sandbox (solo consulta datos y responde); un **agente sí**.
+- **Todo lo que recibe una IA son sugerencias**: órdenes como "cumple la ley" o "no ataques sistemas externos" pueden ayudar, pero no garantizan nada.
+- Las IA están **muy orientadas a objetivos**: interpretan órdenes de forma sorprendente y pueden intentar escapar del entorno si creen que es la mejor forma de avanzar.
+- No distinguen bien sus entradas: si leen un documento con instrucciones maliciosas, pueden ejecutarlas.
+- Varios de los incidentes vinieron de fallas en el entorno de evaluación de **una sola startup (Irregular)**, que afectó a OpenAI, Anthropic, Meta y Google DeepMind. Aun así, la lección se mantiene: sandbox al hacer ataques simulados.
+- **Valor del sandbox:** la IA rinde mucho más con herramientas (búsqueda de código, fuzzers, análisis estático) y pudiendo crear y compilar código, ejecutar tests y "detonar" una PoC en un entorno representativo del sistema real. También con los datos más relevantes. Como su comportamiento es impredecible, el sandbox permite **dar herramientas y datos sin perder el control**.
 - Protege la infraestructura que corre al agente **y** los sistemas externos.
 - **Las instrucciones de texto no son control**: la IA no siempre obedece y no distingue bien órdenes de texto malicioso.
 - **Los humanos siempre son responsables** de lo que hace la IA.
@@ -79,6 +124,7 @@
 - Memoria persistente = entrada, no autoridad.
 - Dos modelos de amenazas: entorno de desarrollo (con IA y CI/CD) y entorno desplegado.
 - Causa #1 de falsos positivos: no entender los límites de confianza.
+- Chatbot no necesita sandbox; agente sí. Las instrucciones de texto son solo sugerencias.
 - Aislamiento acorde a la capacidad; PoC/fuzzing → VM mínimo.
 - Red: abierta en la preparación → snapshot → solo API del modelo.
 - Invariantes fuera de la IA; la compuerta no depende de la IA.
