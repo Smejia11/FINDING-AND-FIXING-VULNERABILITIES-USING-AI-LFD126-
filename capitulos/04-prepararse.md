@@ -139,6 +139,10 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Guardar los logs donde la IA no pueda leerlos ni escribirlos; protegerlos (datos sensibles).
 - Ej.: Claude Code guarda transcripciones en `~/.claude/` 30 días; nono da auditoría verificable criptográficamente.
 - **Configurarlo desde el inicio**: no se puede registrar el pasado.
+- Para qué: los mecanismos pueden fallar y quizá luego necesites saber qué pasó o no pasó → los logs permiten **detección, respuesta y recuperación**.
+- Individuos: guardar logs en un directorio que la IA normalmente no puede leer ni escribir. Organizaciones: **enviarlos a un sistema aparte** para que ni la subversión ni la destrucción del sistema original los borre.
+- nono registra por defecto operaciones relevantes del sandbox, llamadas a herramientas, decisiones mediadas y accesos denegados.
+- Revisar y ajustar la configuración de logs **antes de usar el sistema en serio**; si quizá quieras revisar un dato después, asegúrate de que quede registrado.
 
 ## 4.5 Código y documentación
 - La IA depende de su entrada: mejorar tipos, comentarios, especificaciones y sobre todo el **porqué**.
