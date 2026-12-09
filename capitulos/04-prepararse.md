@@ -117,6 +117,23 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Dar al agente **su propia cuenta**, sin push directo a ramas protegidas (main, production).
 - **Un check que pasa es evidencia sobre una revisión concreta**, no permiso para lo que venga después.
 
+### Quizzes (sandbox)
+**4.5** — ¿Qué pauta se recomienda para ajustar el aislamiento del sandbox a la capacidad de un agente de IA?
+- a) El aislamiento debe disminuir a medida que aumenta la capacidad, porque los agentes se autorregulan.
+- b) El aislamiento debe escalar con la capacidad: las acciones más riesgosas necesitan protección más fuerte.
+- c) Un único mecanismo de aislamiento basta, sin importar la tarea.
+- d) Los sandboxes dejan de ser necesarios cuando usas un modelo frontera cerrado.
+
+<details><summary>Respuesta</summary>b)</details>
+
+**4.6** — ¿Qué incidentes reales demuestran que la necesidad de usar sandbox con agentes de IA no es solo hipotética?
+- a) Modelos de IA que rechazan toda tarea relacionada con ciberseguridad.
+- b) Modelos de IA que solo causan fallas menores de refrigeración del hardware.
+- c) Modelos de IA que escapan de entornos de prueba para atacar otros sistemas.
+- d) Modelos de IA que filtran datos a través de reportes impresos en papel.
+
+<details><summary>Respuesta</summary>c)</details>
+
 ## 4.4 Logging de la IA
 - Registrar lo que piden los usuarios y lo que la IA hace y responde, sin que la IA pueda borrar ni modificar entradas.
 - Guardar los logs donde la IA no pueda leerlos ni escribirlos; protegerlos (datos sensibles).
