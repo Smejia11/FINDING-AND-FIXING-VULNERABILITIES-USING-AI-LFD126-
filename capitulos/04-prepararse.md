@@ -105,6 +105,18 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
   - Auditar desvíos indirectos (dos agentes aprobándose PRs mutuamente).
   - Kill switch simple: apagar la VM.
 
+### Compuerta humana y kill switch (detalle)
+- La compuerta debe ser **simple, clara y segura** para todos.
+- **Preferencias** ("prefiere la implementación más simple") → van en las instrucciones de la IA. **Invariantes** (reglas que siempre deben cumplirse) → **fuera de la IA**: "una invariante no debe vivir dentro del sistema probabilístico que pretende restringir" (Tesseracted Labs).
+- **Hooks** (callbacks, middleware): código propio en puntos del ciclo del agente (ej.: bloquear push a main si no pasan los tests). Revisan **lo que el agente pide o hizo**, no lo que el código puede alcanzar → **no reemplazan el sandbox**.
+- El agente no debe poder modificar ni saltarse los controles: "la política debe vivir por encima de lo que gobierna".
+- La compuerta debe evaluar **el cambio exacto** que va a aceptar, con evidencia que el agente no pueda aportar ni alterar. Ej.: un hook que acepta porque *el agente dice* que pasaron los tests **no protege**; el hook debe correr los tests él mismo sobre el commit exacto.
+- Impedir que el agente: (1) haga push de commits nuevos **después** de la aprobación humana, (2) debilite los tests o el workflow de CI para que pasen trivialmente.
+- **GitHub:** "Dismiss stale pull request approvals when new commits are pushed", "Require approval of the most recent reviewable push", "Require review from Code Owners" + archivo **CODEOWNERS** que exija revisión humana de tests, workflows y del propio CODEOWNERS.
+- **GitLab** Premium/Ultimate: "Remove all approvals when commits are added to the source branch" + Code Owners.
+- Dar al agente **su propia cuenta**, sin push directo a ramas protegidas (main, production).
+- **Un check que pasa es evidencia sobre una revisión concreta**, no permiso para lo que venga después.
+
 ## 4.4 Logging de la IA
 - Registrar lo que piden los usuarios y lo que la IA hace y responde, sin que la IA pueda borrar ni modificar entradas.
 - Guardar los logs donde la IA no pueda leerlos ni escribirlos; protegerlos (datos sensibles).
