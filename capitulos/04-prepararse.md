@@ -150,6 +150,10 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - **Mínimo: un archivo `AGENTS.md`** (Agentic AI Foundation). Si el agente usa otro archivo, apuntar con "See @AGENTS.md".
 - Checklist de docs: comentarios al día, dependencias de terceros, arquitectura, flujo de datos, reglas de control de acceso, evaluación de riesgos y modelo de amenazas, problemas conocidos.
 - Si faltan docs, la IA puede ayudar: de abajo hacia arriba y revisando todo.
+- Dar enlaces a datos clave o, mejor, **extractos relevantes** (suelen ser mejores que solo enlaces).
+- Stenberg: la IA razona entre protocolos, especificaciones y librerías de terceros de forma "casi mágica".
+- AGENTS.md: soportado desde el inicio por OpenAI Codex y Google Gemini; Claude Code antes solo leía CLAUDE.md. Objetivo: instrucciones para agentes en **un solo lugar portable**.
+- "Quienes siempre escribieron documentación meticulosa ahora cosechan nuevos beneficios" (Dominus, 2026).
 
 ## 4.6 CI/CD
 - **Verificador de tareas:** método confiable para confirmar que la salida del agente cumple su objetivo; da feedback en tiempo real.
