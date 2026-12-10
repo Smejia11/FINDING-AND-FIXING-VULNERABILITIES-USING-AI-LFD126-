@@ -199,3 +199,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - **Chrome:** enorme aumento de correcciones de bugs en 2026 (vs. 2024–2025) por reportes de defectos descubiertos con IA.
 - **Firefox:** **423 bugs de seguridad** corregidos en las versiones de **abril 2026** (271 anunciados antes + 41 externos + 111 internos).
 - Un navegador es el **peor caso** (mucha funcionalidad + interactúa con sitios maliciosos), pero muestra que la IA encuentra muchas fallas que pasarían desapercibidas → hay que estar listo para **corregir muchas más que antes**.
+
+### Corregir puede ser necesario para reportar a organizaciones externas
+- Al reportar a otra organización (sobre todo un proyecto **open source**), puede que te **exijan proponer un fix**.
+- Antes: se reportaba y el proyecto corregía. Ahora, con proyectos **inundados** de reportes, solo reportar suele ayudar poco.
+- Si se usó IA, muchos esperan **PoC (que demuestre que es vulnerabilidad) + fix específico propuesto**.
+- "Cualquiera puede abrir un issue, presumir e irse. **Nosotros llegamos con los parches**", y además tests, harnesses de fuzzing, escaneo de seguridad en CI, herramientas de cadena de suministro, correcciones y funcionalidades pendientes.
