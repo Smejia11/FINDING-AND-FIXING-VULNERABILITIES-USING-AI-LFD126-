@@ -184,3 +184,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
   - Revisar la evidencia primero evita que el modelo **se ancle en la clase de bug** ("es SQL injection, entonces crítica") e infle la severidad.
 - La IA **encadena defectos**: algo que parece inexplotable puede volverse grave combinado. Priorizar lo más peligroso, pero **no ignorar** los demás defectos; corregirlos según recursos.
 - **No asumir que seguirá desconocida:** muchas personas con herramientas de IA similares encuentran los mismos bugs a la vez. Equipo de seguridad del kernel Linux: aparecen "simultáneamente en varios investigadores, **a menudo el mismo día**".
+
+### Quiz (triage)
+**5.6** — ¿Qué aspecto de un reporte de vulnerabilidad suelen estimar mal los sistemas de IA, y qué se recomienda?
+- a) El archivo y la línea exactos; volver a correr siempre el análisis estático.
+- b) La severidad; como la IA suele sobreestimarla o subestimarla, una persona debe revisar toda estimación que importe.
+- c) Si es duplicado; descartar lo que la IA no pueda deduplicar con confianza.
+- d) El lenguaje de programación; volver a identificarlo a mano antes del triage.
+
+<details><summary>Respuesta</summary>b)</details>
