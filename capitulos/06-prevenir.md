@@ -141,3 +141,52 @@
 - d) Porque el hardening se considera obsoleto desde 2026.
 
 <details><summary>Respuesta</summary>c)</details>
+
+## Quiz final del capítulo 6
+**6.1** — ¿Qué encontró el estudio controlado sobre desarrolladores con asistente de IA?
+- a) Escribieron código menos seguro, pero creían más que era seguro.
+- b) Escribieron código más seguro, y dudaban más de que lo fuera.
+- c) Código igual de seguro, pero tardaron mucho más.
+- d) Código menos seguro, pero reconocieron correctamente que era inseguro.
+
+<details><summary>Respuesta</summary>a)</details>
+
+**6.2** — Si usas un agente de IA para revisar cambios de contribuidores no confiables, ¿qué enfoque se recomienda?
+- a) Darle tokens de escritura para corregir de inmediato.
+- b) Un agente de bajo privilegio reporta, y un proceso confiable o un humano decide.
+- c) Dejar que haga merge de lo que apruebe.
+- d) Usar `pull_request_target` para que acceda a los secretos.
+
+<details><summary>Respuesta</summary>b)</details>
+
+**6.3** — ¿Qué tan eficaz es ASLR?
+- a) Obsoleto frente a la IA; desactivarlo para mejorar rendimiento.
+- b) Siempre confiable; puede ser la única defensa de memoria.
+- c) Seguir usándolo, pero no depender solo de él, porque su valor aleatorio a menudo se filtra.
+- d) Solo funciona en lenguajes memory-safe.
+
+<details><summary>Respuesta</summary>c)</details>
+
+**6.4** — ¿Qué enfoques de hardening se usan para software en lenguajes no memory-safe como C y C++?
+- a) Más comentarios para que la IA encuentre los errores.
+- b) Ocultar el código fuente.
+- c) Desactivar las advertencias del compilador.
+- d) Opciones de hardening y APIs más seguras, o reescribirlo en un lenguaje memory-safe.
+
+<details><summary>Respuesta</summary>d)</details>
+
+**6.5** — Según seguro por diseño, ¿dónde deben ejecutarse los controles de seguridad?
+- a) Donde el atacante no pueda saltárselos, normalmente en el servidor.
+- b) Solo en el cliente.
+- c) Solo en el CI/CD.
+- d) Donde sea más rápido implementarlos.
+
+<details><summary>Respuesta</summary>a)</details>
+
+**6.6** — ¿Conviene adoptar "actualizar por defecto"?
+- a) Evitarlo, porque las actualizaciones rompen más de lo que atacan.
+- b) Adoptarlo, porque el riesgo de no actualizar suele ser mucho mayor.
+- c) Solo para sistemas internos, nunca para los expuestos a internet.
+- d) Evitarlo, porque los atacantes subvierten la mayoría de las actualizaciones automáticas.
+
+<details><summary>Respuesta</summary>b)</details>
