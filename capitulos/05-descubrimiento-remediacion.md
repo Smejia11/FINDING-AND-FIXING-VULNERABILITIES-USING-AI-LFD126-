@@ -417,3 +417,11 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - d) Hacerlo independiente del agente de descubrimiento y que intente refutar el hallazgo.
 
 <details><summary>Respuesta</summary>d)</details>
+
+**5.3** — Al pedirle a una IA que cree un fix, ¿qué información debes darle?
+- a) Solo información verificada, como la entrada reproductora que confirmó la validación.
+- b) Todas las suposiciones del descubridor sobre la causa, porque más contexto siempre ayuda.
+- c) El fix propuesto por el descubridor, para que la IA no tenga que razonar.
+- d) Lo mínimo posible, para que no la influya ningún dato del bug.
+
+<details><summary>Respuesta</summary>a)</details>
