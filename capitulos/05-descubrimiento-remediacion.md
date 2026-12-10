@@ -70,3 +70,18 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - d) Catálogo de controles NIST SP 800-53
 
 <details><summary>Respuesta</summary>c)</details>
+
+## 5.3 Manejar hallazgos externos
+- Los reportes externos de vulnerabilidades se tratan como **hallazgos** (pueden ser falsos, sobre todo si los generó una IA sin contexto).
+- **"AI slop reports"**: reportes generados por IA sin sentido que hacen perder tiempo.
+- Contramedidas:
+  - Exigir que **un humano revise** el reporte propuesto por la IA.
+  - Animar a los reportantes a **deduplicar entre ellos** antes de enviar (ej.: **Akrites**, se verá luego).
+  - Exigir **evidencia**, en particular una **entrada de ejemplo** que demuestre la vulnerabilidad.
+  - Si tienen el código: archivos y líneas específicos y, si es posible, **un fix propuesto** (aunque no sirva directamente, aclara qué creen que es el problema).
+- Casos 2026:
+  - **curl** terminó su bug bounty el 31/01/2026: la tasa de confirmados bajó de **>15 % a <5 %** en 2025. En marzo volvió a HackerOne **sin pagar recompensas**: reportes al doble de ritmo, casi todos con IA, y confirmados de nuevo en **~15–16 %** → el slop **se puede contrarrestar**.
+  - **HackerOne** pausó su Internet Bug Bounty: cambió el balance entre hallazgos y capacidad de remediación en open source.
+  - **GitHub** (mayo 2026) exige **PoC funcional con impacto de seguridad demostrado**; acepta investigación con IA, pero hay que **validar antes de enviar**.
+- Lección: publicar una **política de reporte clara** (ej.: **SECURITY.md**) que diga qué evidencia se exige (entrada reproducible), que los reportes deben validarse antes de enviarse y que se aceptan reportes con IA que cumplan. Si hay recompensas, vigilar si atraen envíos de bajo esfuerzo.
+- Guía: CISA, *Establishing a Coordinated Vulnerability Disclosure Program*.
