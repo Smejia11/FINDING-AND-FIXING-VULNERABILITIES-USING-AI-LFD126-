@@ -384,3 +384,11 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - d) Solo se quedarán atrás en los plazos de reporte de la CRA, no en la adopción normal de parches.
 
 <details><summary>Respuesta</summary>c)</details>
+
+## 5.11 Aplicación repetida
+- Aplicar la IA **repetidamente**: es **no determinista** (repetir con la misma entrada puede revelar fallas nuevas, sobre todo en las **primeras iteraciones**) y **mejora con el tiempo** (nuevas capacidades → nuevos problemas).
+- Volver a ejecutar, sobre todo con **sistemas mejorados**, para encontrar lo que se escapó antes.
+- Al encontrar fallas, **buscar patrones similares** en otras partes y confirmar que el problema se corrigió **de forma sistemática**.
+- **Buena noticia:** el hardening y las correcciones acaban eliminando las vulnerabilidades "fáciles". **El software es finito, y los defectos también.**
+- Cuanto más le cuesta al desarrollador encontrar vulnerabilidades, **más le cuesta también al atacante**.
+- El software cambia: los **controles deterministas** (incluidos los creados a partir de hallazgos) corren en **cada cambio**, y una **IA analiza cada PR/MR** antes de aceptarlo.
