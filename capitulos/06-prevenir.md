@@ -108,3 +108,12 @@
 - Además, que la IA busque **defectos en los propios mecanismos de hardening** (ej.: **escape del sandbox**): dejar que el modelo arme un ataque que el mecanismo **debería impedir** y comprobar que funciona contra ataques activos.
   - Firefox: se permitió a la IA **parchear el código** siempre que solo corriera en el **proceso con sandbox**; esos bugs son muy difíciles de encontrar con fuzzing, y la IA da **cobertura mucho más completa**.
 - Evaluar **(1) el sistema sin hardening** y **(2) por separado, el hardening** → mejorar ambos = **defensa en profundidad mucho más fuerte**: el atacante a menudo tiene que romper **varios mecanismos**.
+
+## 6.6 Endurecer el entorno desplegado y la infraestructura
+- Enfocarse en **lo básico de la seguridad**; lo que hay que hacer **no es nuevo, pero ahora es más urgente**.
+- **5 acciones prácticas** (Five Eyes, 2026):
+  1. **Reducir la superficie de ataque:** limitar accesos y conectividad externa innecesarios; cuestionar si los sistemas **necesitan estar expuestos** y aislar los que no.
+  2. **Acelerar el parcheo:** la IA acorta el tiempo entre descubrimiento y explotación; los retrasos aumentan el riesgo (sobre todo en sistemas operativos con ciclos largos).
+  3. **Atender los sistemas legados:** los sistemas sin soporte son blancos fáciles; no son solo deuda técnica, son **pasivos estratégicos**.
+  4. **Revisar y reforzar identidad y control de acceso:** limitar quién accede a sistemas críticos, **autenticación fuerte**, revisar permisos periódicamente.
+  5. **Prepararse para incidentes antes de que ocurran:** probar planes de respuesta, entrenar equipos, **asumir que habrá brechas**; enfocarse en **contención y recuperación rápidas**.
