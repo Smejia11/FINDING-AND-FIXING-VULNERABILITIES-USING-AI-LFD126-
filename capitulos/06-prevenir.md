@@ -11,3 +11,12 @@
 4. Distinguir mecanismos de **hardening confiables y no confiables** y su eficacia frente al **encadenamiento de exploits con IA**.
 5. Resumir por qué evaluar el software **con el hardening desactivado** y probar los controles de defensa en profundidad.
 6. Describir estrategias para **endurecer entornos desplegados e infraestructura** y mantener la **resiliencia operativa**.
+
+## 6.2 Limitar el vibe coding
+- **Vibe coding** = usar IA para generar código **sin que un humano revise** el resultado. Si importa para la seguridad, **no hacerlo**.
+- La IA genera mucho mejor código que antes, pero **a menudo inseguro**. Si el código no puede tener impacto de seguridad (ej.: no procesa entradas no confiables), el vibe coding puede estar bien; si sus fallas pueden causar problemas graves, **no aceptar código IA sin revisión**.
+- **Vibe Security Radar** (Georgia Tech): CVE atribuibles directamente a herramientas de IA → **solo marzo de 2026 superó a todo 2025**.
+- **Mantener el escepticismo:** en un estudio controlado, quienes tenían asistente IA escribieron código **significativamente menos seguro** y **creían más** haber escrito código seguro (Perry et al., 2023). Quienes **confiaban menos** en la IA y trabajaban más sus prompts tuvieron menos vulnerabilidades.
+- Reducir vulnerabilidades desde el origen con **instrucciones enfocadas en seguridad** → OpenSSF: *Security-Focused Guide for AI Code Assistant Instructions*.
+- Donde importa la seguridad: **IA busca vulnerabilidades + humano revisa** el código generado. Usar IA para generar código **sí ahorra tiempo** (sobre todo sin entradas no confiables ni requisitos de rendimiento); el problema es **creer que nunca tiene defectos**.
+- Quizá algún día la revisión no haga falta o se automatice del todo, pero **a noviembre de 2026 la revisión humana es necesaria** si las fallas pueden causar problemas graves.
