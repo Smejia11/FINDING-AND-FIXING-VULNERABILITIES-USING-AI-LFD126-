@@ -76,3 +76,14 @@
 - d) El software se actualiza solo, sin intervención del usuario.
 
 <details><summary>Respuesta</summary>b)</details>
+
+## 6.5 Endurecer (hardening)
+- **Hardening** = modificar el sistema/software para que los defectos sean **sistemáticamente poco probables de explotar** o tengan **impacto más limitado**. Aplicarlo tanto como sea práctico.
+- Los defectos son **inevitables**, pero no tienen que ser vulnerabilidades: limitar **probabilidad e impacto** y dificultarle al atacante convertir un defecto en vulnerabilidad grave.
+
+### Aplicar hardening
+- Usar **tantas técnicas distintas** como tengan sentido.
+- **Medidas conocidas en la industria:** lenguajes **no memory-safe** (sobre todo **C y C++**) no protegen por defecto contra errores de memoria (ej.: leer/escribir fuera de límites) → humanos e IA generan **más vulnerabilidades** en ellos y son **más difíciles de analizar** (más falsos positivos).
+  - **Reescribir en un lenguaje memory-safe como Rust**; si afecta mucho el rendimiento, desactivar checks de memoria **selectivamente** donde no hagan falta y el rendimiento sea crítico.
+  - **Mecanismos adicionales**: ej.: *OpenSSF Compiler Options Hardening Guide for C and C++*; el kernel Linux crea **APIs nuevas** (ej.: **`strscpy`**) para reducir vulnerabilidades de memoria.
+- **Medidas específicas de un programa**, a partir de lecciones aprendidas. **Mozilla:** varios reportes escapaban del sandbox de procesos con **prototype pollution** en el proceso padre privilegiado → en vez de corregirlos uno por uno, cambio de arquitectura: **congelar los prototipos por defecto**. En los logs vieron muchos intentos por esa vía, **frustrados por el diseño**.
