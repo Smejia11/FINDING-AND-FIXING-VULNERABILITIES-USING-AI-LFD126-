@@ -226,3 +226,17 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - Otra IA puede ser mejor: no tiene los mismos problemas, puede usar la info detallada de antes y puede ser mejor en esa tarea.
 - **Trade-off:** el kernel de Linux dice que los fixes escritos **en la misma sesión** que encontró el bug suelen ser **mejores y más precisos** porque se conserva el contexto de razonamiento; pero ese contexto puede incluir **suposiciones incorrectas** del descubridor.
 - En cualquier caso: dar a la IA que corrige **la evidencia verificada** y **verificar el resultado**.
+
+### Enfoque para los fixes
+- **Prompt claro.** Ejemplo: identificar las **causas raíz** y enfoques para corregirlas (no solo este ejemplo); discutir opciones con pros y contras; el atacante no debe poder explotarla **por ningún camino**; **reutilizar código existente, minimizar código nuevo**; cambio **fácil de revisar**; mantener la funcionalidad y **no introducir nuevas vulnerabilidades**; actualizar documentación; usar herramientas para obtener y validar info; **pasar todo el CI/CD**.
+- Permitir que la IA **cuestione, valide y discrepe** de la info del prompt inicial (1Password). Info incorrecta o faltante → mucho menos éxito.
+- **Fallas comunes de la IA al corregir** (Shen et al., 2026):
+  - **Proteger el síntoma** con checks locales incompletos (la más común).
+  - No localizar la vulnerabilidad real.
+  - **Silenciar el crash borrando la operación** o incluso toda la funcionalidad.
+  - Condiciones demasiado amplias que **rechazan también entradas benignas** → rompe funcionalidad.
+- **Proceso de Chrome:** un **agente de fixes** genera **varios candidatos**; un **agente crítico** evalúa cuál encaja mejor y genera artefactos para que los desarrolladores lo evalúen; trabajan **en bucle**, imitando una revisión de código (funcional y conforme al estilo).
+- **Cuidado con bucles largos sin revisión** de "mejoras" de la IA sobre su propio código:
+  - 400 muestras, 40 rondas: **+37,6 % de vulnerabilidades críticas tras solo 5 iteraciones**.
+  - Terraform (hasta 5 iteraciones con errores del validador): en **13,8 %** de escenarios un check de seguridad que pasaba **luego falló**; regresiones ligadas a **reescrituras grandes**; la mejora se estanca tras **~3 iteraciones**.
+  - **Limitar iteraciones, preferir cambios pequeños y meter a un humano** si la IA no converge rápido.
