@@ -20,3 +20,12 @@
 - Reducir vulnerabilidades desde el origen con **instrucciones enfocadas en seguridad** → OpenSSF: *Security-Focused Guide for AI Code Assistant Instructions*.
 - Donde importa la seguridad: **IA busca vulnerabilidades + humano revisa** el código generado. Usar IA para generar código **sí ahorra tiempo** (sobre todo sin entradas no confiables ni requisitos de rendimiento); el problema es **creer que nunca tiene defectos**.
 - Quizá algún día la revisión no haga falta o se automatice del todo, pero **a noviembre de 2026 la revisión humana es necesaria** si las fallas pueden causar problemas graves.
+
+### Quiz (vibe coding)
+**6.1** — ¿Qué riesgos tiene el código generado por IA sin revisar ("vibe coding")?
+- a) Es intrínsecamente más seguro que cualquier código escrito por humanos.
+- b) Ninguna herramienta automática puede revisarlo.
+- c) A menudo introduce vulnerabilidades, así que necesita escaneo más revisión humana.
+- d) La mayoría de los grandes proyectos open source prohibieron todo resultado de IA en todos los casos.
+
+<details><summary>Respuesta</summary>c)</details>
