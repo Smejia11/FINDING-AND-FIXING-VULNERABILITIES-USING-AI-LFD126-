@@ -93,3 +93,15 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - d) Exigir una entrada reproducible y validación previa por parte del reportante humano, y aceptar los reportes que cumplan ese nivel.
 
 <details><summary>Respuesta</summary>d)</details>
+
+## 5.4 Deduplicar
+- **Deduplicación** = eliminar reportes duplicados para no duplicar esfuerzo (reportes externos y análisis interno pueden encontrar lo mismo varias veces).
+- Se hace **repetidamente**: antes de validar (duplicados obvios) y otra vez después, con más información.
+- Algunos la consideran parte del triage (Yan y Dattani) y otros aparte; en cualquier caso, **todo hace falta**.
+- **Pensar en la causa raíz:** los escáneres marcan un bug en varios *call sites* o varios síntomas de una misma causa.
+  1. Primero una pasada **barata y determinista**: mismo archivo, misma categoría, líneas a **≤10 líneas** de distancia.
+  2. Luego un **modelo aplica reglas cualitativas** a lo que queda.
+- **Duplicado:** misma causa raíz con otras palabras; misma vulnerabilidad en varios call sites; una protección global faltante (ej.: check de auth) reportada **por endpoint**; causa y consecuencia en el mismo camino.
+- **Distinto:** clases de vulnerabilidad diferentes en el mismo archivo; variables distintas llegando a sinks distintos; dos bugs independientes en un mismo helper; el mismo check faltante en dos endpoints pero **cada uno requiere su propio fix**.
+- Con PoC + parche candidato: si **el parche de uno desarma las PoC de otros**, probablemente comparten causa raíz.
+- **Si no está claro que sea duplicado, validarlo por separado**; con más información será más fácil decidir.
