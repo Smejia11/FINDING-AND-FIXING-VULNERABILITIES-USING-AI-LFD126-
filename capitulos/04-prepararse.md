@@ -231,3 +231,52 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Documentación mínima: `AGENTS.md`.
 - Verificador de tareas = método confiable de confirmar el objetivo.
 - Actualizar dependencias > demostrar que no es explotable.
+
+## Quiz final del capítulo 4
+**4.1** — Al usar IA para ayudar a desarrollar un sistema, ¿qué dos modelos de amenazas aplican?
+- a) Uno para los entornos de desarrollo, build y publicación, y otro para el despliegue.
+- b) Uno para el entrenamiento del modelo y otro para la facturación del proveedor.
+- c) Uno para la licencia del proyecto y otro para los acuerdos de contribuidores.
+- d) Uno para atacantes externos y otro para los creadores del modelo.
+
+<details><summary>Respuesta</summary>a)</details>
+
+**4.2** — ¿Dónde debe imponerse una regla como "no hacer push a main sin aprobación humana"?
+- a) En AGENTS.md, porque los agentes lo leen antes de cada tarea.
+- b) Fuera de la IA, por ejemplo no dándole credenciales y usando hooks.
+- c) En el prompt de sistema de la IA, repetida varias veces.
+- d) En un comentario al inicio de cada archivo fuente.
+
+<details><summary>Respuesta</summary>b)</details>
+
+**4.3** — ¿Qué enfoque de acceso a red se sugiere para un sandbox de escaneo?
+- a) Acceso completo todo el tiempo.
+- b) Nunca permitir red, ni siquiera al instalar.
+- c) Permitir acceso en la preparación, tomar un snapshot y luego permitir solo tráfico a la API del modelo.
+- d) Permitir acceso solo a los sistemas de producción.
+
+<details><summary>Respuesta</summary>c)</details>
+
+**4.4** — ¿Por qué configurar el logging pronto y cómo proteger los logs?
+- a) El logging ralentiza la IA; activarlo pronto y apagarlo después.
+- b) Los logs solo sirven para facturación; enviarlos al proveedor sin copias.
+- c) La IA usa los logs como memoria; guardarlos donde pueda editarlos.
+- d) No se puede registrar el pasado, y la IA no debe poder alterar los logs.
+
+<details><summary>Respuesta</summary>d)</details>
+
+**4.5** — ¿Por qué importa la velocidad del pipeline de CI?
+- a) Un fix solo ayuda si se despliega antes de que los atacantes exploten la vulnerabilidad.
+- b) Un CI rápido nunca deja llegar vulnerabilidades a producción.
+- c) Un CI rápido reduce los hallazgos que reporta la IA.
+- d) Un CI lento impide que los agentes lean el código.
+
+<details><summary>Respuesta</summary>a)</details>
+
+**4.6** — ¿Qué hacer si usas IA para crear el modelo de amenazas del sistema desplegado?
+- a) Aceptarlo tal cual.
+- b) Darle código, docs y vulnerabilidades pasadas, y luego revisar y refinar lo que produce.
+- c) Darle solo el código fuente.
+- d) Omitir el modelado de amenazas.
+
+<details><summary>Respuesta</summary>b)</details>
