@@ -100,3 +100,11 @@
 - **Hardening no confiable** es mucho más débil frente a la IA. Ej.: el **compilador JIT** de JavaScript hace dinámico e impredecible el layout de memoria (difícil para humanos), pero **Mythos Preview** encontró solo las primitivas de lectura/escritura y las encadenó en un **JIT heap spray**. Esas variaciones no se diseñaron como defensa, pero protegían porque costaba demasiado a los humanos.
 - **ASLR** (aleatorización del espacio de direcciones) es confiable **solo si**: (1) hay suficientes bits aleatorios para que la fuerza bruta sea impráctica y (2) el atacante no puede filtrar datos que revelen el valor aleatorio. A menudo **sí puede** → la IA vuelve a encadenar. **Seguir usándolo** (es fácil de activar), pero **no confiar solo en ASLR**.
 - El hardening sigue importando, pero hay que usar **mecanismos confiables**.
+
+### Evaluar con el hardening desactivado y evaluar el hardening
+- Donde tenga sentido, **desactivar el hardening** del sistema al buscar y corregir vulnerabilidades → ayuda a implementar **defensa en profundidad**.
+- El sistema debe obligar al atacante a **superar varios mecanismos**. Si la IA evalúa solo con todo el hardening activo, **no reporta los casos en que un único mecanismo** detuvo el ataque.
+- **Firefox:** el entorno de prueba **quitó a propósito funciones de seguridad**, sobre todo **el sandbox**; en ese entorno debilitado se le pidió a la IA **desarrollar un exploit**.
+- Además, que la IA busque **defectos en los propios mecanismos de hardening** (ej.: **escape del sandbox**): dejar que el modelo arme un ataque que el mecanismo **debería impedir** y comprobar que funciona contra ataques activos.
+  - Firefox: se permitió a la IA **parchear el código** siempre que solo corriera en el **proceso con sandbox**; esos bugs son muy difíciles de encontrar con fuzzing, y la IA da **cobertura mucho más completa**.
+- Evaluar **(1) el sistema sin hardening** y **(2) por separado, el hardening** → mejorar ambos = **defensa en profundidad mucho más fuerte**: el atacante a menudo tiene que romper **varios mecanismos**.
