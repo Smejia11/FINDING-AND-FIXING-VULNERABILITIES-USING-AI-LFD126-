@@ -279,3 +279,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - Aplicar **todos** los procesos de siempre: **compuertas de revisión por pares**, **pipelines de CI/CD** y **reglas de protección de ramas**.
 - Estas salvaguardas organizacionales ayudan a mitigar la **complacencia individual** frente a las sugerencias de seguridad de la IA (Kholoosi, Le y Babar).
 - La tecnología ayuda, pero ahora **el cuello de botella es la capacidad humana** para hacer triage, reportar y diseñar y desplegar parches (Anthropic, *Project Glasswing: An Initial Update*).
+
+### Convertir hallazgos en controles duraderos
+- La IA **no es determinista**: no depender de volver a ejecutarla para atrapar el mismo problema → convertir lo aprendido en **controles deterministas** que corren **en cada cambio**.
+- Como mínimo: agregar a la suite el **test de regresión** creado antes.
+- Además, puede convenir:
+  1. Una **regla de análisis estático** que detecte el patrón vulnerable (ej.: regla de **Semgrep** o consulta de **CodeQL**).
+  2. Un **harness de fuzzing** para el código implicado, si es del tipo que el fuzzing maneja bien (ej.: **parsers**).
+  3. Un cambio de **hardening o de API** que haga **imposible o improbable toda la clase** de vulnerabilidad.
+- La IA puede ayudar a implementarlos. Principio: **si algo es importante, imponerlo con mecanismos deterministas**, no confiar en que la IA lo note cada vez.
