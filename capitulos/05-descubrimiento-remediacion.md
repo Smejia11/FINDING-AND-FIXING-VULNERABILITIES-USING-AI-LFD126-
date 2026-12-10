@@ -425,3 +425,27 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - d) Lo mínimo posible, para que no la influya ningún dato del bug.
 
 <details><summary>Respuesta</summary>a)</details>
+
+**5.4** — ¿Por qué publicar un fix de seguridad para todas las versiones soportadas al mismo tiempo?
+- a) Los gestores de paquetes no pueden instalar fixes publicados solo para algunas versiones.
+- b) Un fix en una versión da información sobre cómo atacar las demás.
+- c) La CRA prohíbe publicarlos por separado.
+- d) Publicarlos juntos permite no escribir el aviso de seguridad.
+
+<details><summary>Respuesta</summary>b)</details>
+
+**5.5** — Tras corregir una vulnerabilidad, ¿qué se recomienda para que no vuelva?
+- a) Repetir el mismo análisis con IA en cada cambio, porque lo volverá a atrapar.
+- b) Pedir a los desarrolladores que lo recuerden en futuras revisiones.
+- c) Convertirlo en controles deterministas, como un test de regresión o una regla de análisis.
+- d) Agregar un comentario junto al fix advirtiendo a futuros agentes de IA que no lo deshagan.
+
+<details><summary>Respuesta</summary>c)</details>
+
+**5.6** — ¿Cómo tratar en el triage los defectos que parecen inexplotables?
+- a) Cerrarlos como inválidos, porque solo vale la pena corregir los explotables.
+- b) Dejarlos, porque cambiar código siempre arriesga nuevas vulnerabilidades.
+- c) Anunciarlos públicamente de inmediato, porque no suponen riesgo.
+- d) Priorizar primero las vulnerabilidades conocidas, pero corregir los demás según lo permitan los recursos.
+
+<details><summary>Respuesta</summary>d)</details>
