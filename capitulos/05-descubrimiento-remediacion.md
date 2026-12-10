@@ -400,3 +400,20 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - d) Porque un solo escaneo no puede usarse legalmente como prueba de diligencia debida bajo la CRA.
 
 <details><summary>Respuesta</summary>a)</details>
+
+## Quiz final del capítulo 5
+**5.1** — En un caso de estudio de 2026, diez revisores IA aprobaron por unanimidad una vulnerabilidad que no existía. ¿Qué lección se saca?
+- a) Usar más revisores IA, porque diez no bastaron para un consenso confiable.
+- b) Usar solo el modelo más fuerte, porque los débiles se ponen de acuerdo con facilidad.
+- c) Exigir confirmación empírica, porque el acuerdo entre IA no es necesariamente prueba de una vulnerabilidad.
+- d) Dejar de usar revisores IA, porque la revisión multiagente siempre da resultados falsos.
+
+<details><summary>Respuesta</summary>c)</details>
+
+**5.2** — ¿Cómo debe configurarse un agente verificador para validar un hallazgo?
+- a) Que el agente de descubrimiento revise su propio hallazgo, porque es quien más sabe de él.
+- b) Decirle al verificador que confirme el hallazgo, porque la mayoría de los hallazgos de IA son reales.
+- c) Reutilizar el contenedor y el historial del agente de descubrimiento para no perder contexto.
+- d) Hacerlo independiente del agente de descubrimiento y que intente refutar el hallazgo.
+
+<details><summary>Respuesta</summary>d)</details>
