@@ -392,3 +392,11 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - **Buena noticia:** el hardening y las correcciones acaban eliminando las vulnerabilidades "fáciles". **El software es finito, y los defectos también.**
 - Cuanto más le cuesta al desarrollador encontrar vulnerabilidades, **más le cuesta también al atacante**.
 - El software cambia: los **controles deterministas** (incluidos los creados a partir de hallazgos) corren en **cada cambio**, y una **IA analiza cada PR/MR** antes de aceptarlo.
+
+**5.12** — ¿Por qué se recomienda volver a ejecutar repetidamente la IA sobre el mismo código en vez de dar por suficiente una sola pasada?
+- a) Porque la IA es en general no determinista y sigue mejorando, así que ejecuciones posteriores (o modelos mejorados) pueden revelar fallas que antes se escaparon.
+- b) Porque la mayoría de las vulnerabilidades solo se detectan tras al menos un ciclo de release completo en producción.
+- c) Porque las licencias de la mayoría de herramientas de IA exigen un mínimo de escaneos por periodo de facturación.
+- d) Porque un solo escaneo no puede usarse legalmente como prueba de diligencia debida bajo la CRA.
+
+<details><summary>Respuesta</summary>a)</details>
