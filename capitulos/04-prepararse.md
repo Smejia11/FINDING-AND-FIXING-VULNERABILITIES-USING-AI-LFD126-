@@ -209,6 +209,15 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Demostrar que una vulnerabilidad de dependencia no es explotable es difícil porque el software moderno es muy dinámico. Una vez actualizada, **queda corregida** y el proyecto está mejor preparado para futuras fallas de esa dependencia.
 - Se puede evaluar solo el código **propio (first party)** o también las dependencias → **se recomienda evaluar las dependencias** (resultados más completos) y reportar lo encontrado, idealmente **asociándose** con los proyectos más importantes para ti.
 
+### Quiz (dependencias)
+**4.10** — ¿Qué se debe hacer cuando una dependencia publica una actualización que corrige una vulnerabilidad?
+- a) Suele ser más eficiente actualizarla que demostrar que no es explotable.
+- b) Ignorarla, porque las dependencias están fuera de la superficie de ataque del proyecto.
+- c) Reescribir toda la dependencia desde cero, porque no es confiable.
+- d) Esperar a la próxima versión mayor de la dependencia, que podría romper compatibilidad.
+
+<details><summary>Respuesta</summary>a)</details>
+
 ## Para el quiz
 - Modelos baratos primero; los capaces para lo difícil.
 - Memoria persistente = entrada, no autoridad.
