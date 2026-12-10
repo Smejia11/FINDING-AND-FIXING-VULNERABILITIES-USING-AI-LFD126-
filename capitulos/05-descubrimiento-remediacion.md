@@ -297,3 +297,30 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - d) Quitar la PoC de la suite de tests para que no revele detalles del exploit.
 
 <details><summary>Respuesta</summary>c)</details>
+
+## 5.9 Reportar vulnerabilidades
+Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley lo exige) y a **tus propios usuarios**.
+
+### Reportar a proyectos mantenidos externamente
+- Usar el **proceso y las reglas del proyecto** → normalmente **divulgación coordinada de vulnerabilidades**.
+- **Evitar el AI slop:** el escepticismo hacia los reportes con IA "está ganado".
+- **Leer el modelo de amenazas y la guía de reporte** del proyecto (ej.: **SECURITY.md**); si usas IA, que **la IA también los lea** antes de redactar (lo recomienda el kernel de Linux).
+- **Aportar valor:** entradas reproducibles, **casos de test** y un **fix propuesto**. **Un humano revisa todo antes de enviar.**
+- **Compuerta humana:** acciones de alto impacto o visibles fuera (enviar reportes, publicar, hacer merge, desplegar, tocar producción, recursos sensibles) requieren **autorización aparte**, impuesta en la herramienta o el flujo, **no solo en el prompt** (OWASP LLM06:2025 *Excessive Agency*).
+- **Declarar al inicio el modelo de despliegue y la amenaza asumidos:** la IA suele asumir el escenario **más permisivo**, aunque sea inverosímil, y eso infla la severidad. Si el mantenedor no está de acuerdo, puede corregir esa línea en vez de rechazar el reporte.
+- **Comprobar que el problema sigue existiendo** en el código actual. Kernel Linux: "**una parte importante de los reportes son de bugs ya corregidos**". Indicar la versión con un **identificador estable** (commit ID o versión exacta, no "latest"). **Ceñirse a hechos verificables**, no a implicaciones especulativas.
+- **Si el mantenedor no soporta tu modelo de amenazas:**
+  1. Convencerlo de ampliarlo (aportando recursos: cambios propuestos, ser co-mantenedor).
+  2. Corregirlo y enviarlo como **defecto normal** (no de seguridad) y cambiar tu diseño para no depender de esa propiedad.
+  3. Usar **otro componente** (o uno adicional) para esa funcionalidad.
+  - Ejemplo: el kernel Linux dice que **montar un dispositivo de bloque es una operación privilegiada** y el admin responde por el medio. **ChromeOS** permite USB no del todo confiables usando **FUSE** (filesystem en espacio de usuario) en vez de depender solo del kernel. "**Ningún software puede hacerlo todo.**"
+- **Seguir las reglas del proyecto para contribuciones con IA.** Kernel Linux:
+  - Los agentes **NO deben agregar `Signed-off-by`**: solo humanos certifican el **DCO**.
+  - El humano revisa todo el código IA, asume **toda la responsabilidad** y acredita a la IA con **`Assisted-by:`**.
+  - Intentar un **reproductor** para todo bug no trivial; escribir y probar el fix ("**no es opcional**"); si no se pudo compilar, probar o reproducir, **decirlo explícitamente**.
+  - El asistente **"nunca debe enviar nada por sí mismo"**: decide un humano.
+- **No dar fix si el proyecto lo pide**; la mayoría sí quiere uno bueno.
+- A menudo el proyecto **no acepta el fix tal cual** (no reutiliza sus métodos, no encaja en su hoja de ruta, reglas no escritas), pero sigue siendo un **borrador útil** que acelera el fix final.
+- **Tamaño del reporte:** poner la esencia en **un párrafo (≤6 oraciones) al inicio**; seguir el formato que pida el proyecto; **respetar el tiempo** de los mantenedores.
+- **Duplicados:** muchos usan la misma IA sobre el mismo software. Linus Torvalds: "Si encontraste un bug con IA, **probablemente alguien más también**"; para aportar valor: leer la documentación, **crear un parche** y sumar valor real.
+- **Akrites** (Linux Foundation): ayuda a organizaciones a **deduplicar** hallazgos antes de enviarlos a proyectos open source, validar, preparar remediaciones y **sincronizar la divulgación**.
