@@ -375,3 +375,12 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - Redactar advisories puede ser cuello de botella → usar IA para borradores de release notes, advisories y CVE, **con revisión humana** (Chrome automatiza release notes y descripciones CVE).
 - Los consumidores también deben **aceptar actualizaciones rápido**: procesos para probar y proponer/aplicar automáticamente; solo manual no alcanza. Humanos al mando, apoyados por automatización.
 - **Cooldowns de dependencias** (esperar unos días antes de adoptar un release para detectar uno malicioso) normalmente aplican a actualizaciones **no de seguridad**: por defecto, el cooldown de **Dependabot** y el `minimumReleaseAge` de **Renovate** **no retrasan** las de seguridad.
+
+### Quiz (publicar)
+**5.11** — En una era de descubrimiento de vulnerabilidades acelerado por IA, las organizaciones que dependen **solo** de pruebas y actualizaciones manuales:
+- a) Podrán seguir el ritmo sin problemas, porque la IA acelera sobre todo el descubrimiento, no los fixes.
+- b) Solo se quedarán atrás si usan lenguajes sin seguridad de memoria como C o C++.
+- c) No podrán seguir el ritmo, así que hacen falta procesos automatizados para probar y aceptar actualizaciones.
+- d) Solo se quedarán atrás en los plazos de reporte de la CRA, no en la adopción normal de parches.
+
+<details><summary>Respuesta</summary>c)</details>
