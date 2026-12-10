@@ -324,3 +324,20 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - **Tamaño del reporte:** poner la esencia en **un párrafo (≤6 oraciones) al inicio**; seguir el formato que pida el proyecto; **respetar el tiempo** de los mantenedores.
 - **Duplicados:** muchos usan la misma IA sobre el mismo software. Linus Torvalds: "Si encontraste un bug con IA, **probablemente alguien más también**"; para aportar valor: leer la documentación, **crear un parche** y sumar valor real.
 - **Akrites** (Linux Foundation): ayuda a organizaciones a **deduplicar** hallazgos antes de enviarlos a proyectos open source, validar, preparar remediaciones y **sincronizar la divulgación**.
+
+### Quizzes (reportar)
+**5.9** — ¿Por qué se recomienda declarar al inicio del reporte el modelo de despliegue y la amenaza asumidos?
+- a) Porque la CRA de la UE exige legalmente que todo reporte empiece con esa declaración.
+- b) Porque la IA suele asumir el despliegue más permisivo e infla la severidad; declararlo permite al mantenedor corregirlo en vez de rechazar el reporte.
+- c) Porque los mantenedores deben responder en 24 horas solo si el resumen aparece en el primer párrafo.
+- d) Porque las herramientas de análisis estático no procesan reportes sin ese campo estructurado.
+
+<details><summary>Respuesta</summary>b)</details>
+
+**5.10** — ¿Cómo manejó ChromeOS el montaje seguro de medios externos no confiables, que el modelo de amenazas del kernel Linux no soporta?
+- a) Convenció a los mantenedores del kernel de ampliar formalmente su modelo de amenazas.
+- b) Parcheó el kernel para que montar un dispositivo de bloque dejara de ser una operación privilegiada.
+- c) Aceptó el riesgo y lo lanzó sin protección extra, solo con advertencias al usuario.
+- d) Usó otro mecanismo (basado en FUSE) para montar medios no confiables, porque el kernel no soportaba esa propiedad.
+
+<details><summary>Respuesta</summary>d)</details>
