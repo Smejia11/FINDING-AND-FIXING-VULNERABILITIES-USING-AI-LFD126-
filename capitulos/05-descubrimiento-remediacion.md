@@ -145,3 +145,20 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
    - Firefox acepta incluso el **nivel 1** como vulnerabilidad de severidad alta.
    - **Lo inverso no aplica:** "no lograr una PoC funcional **no prueba** que sea falso positivo".
 - Validar suele incluir que **una IA revise los hallazgos**. Un modelo más fuerte ayuda, pero no garantiza: con Mythos Preview el juicio fue "más irregular que el descubrimiento"; rechazaba mejor los falsos positivos, pero a veces **perdía verdaderos positivos** cuando la evidencia no cumplía formalmente sus criterios.
+
+### Consejos de validación
+- No hay magia: validación **por capas** (inspección manual, pruebas en sandbox, revisión de pares, contraste con OWASP o NIST) y en **varias etapas**.
+- **Verificador independiente del agente de descubrimiento**: validar es **reproducción independiente, no autorrevisión** (pedirle al mismo agente que reconsidere conserva su contexto, supuestos y errores).
+- Opción A: verificador en un **contenedor nuevo, sin sistema de archivos ni historial compartidos**; darle **solo (1) la PoC o el hallazgo escrito y (2) el código**, para que busque mitigaciones que el descubridor pasó por alto (validación previa, controles de auth, restricciones de tipos, código inalcanzable).
+- Opción B: darle toda la info pero pedirle que **refute**: asumir que cada hallazgo es **falso positivo** y buscar por qué está mal, con criterios claros de verdadero positivo. Importa sobre todo **cuando no hay PoC**.
+- Resultados: un **verificador adversarial redujo a la mitad** los hallazgos no explotables; exigirle además **construir una PoC** llevó los falsos positivos **casi a cero**.
+- Un equipo: escanear paquete → generar PoC → desplegar una **app mock** que usa el paquete y dispara la PoC. "La validación es el mayor cuello de botella y **la PoC es la validación**".
+- **El acuerdo entre revisores IA no es prueba:** **10 revisores IA** aprobaron por unanimidad un *padding oracle* de Bleichenbacher **inexistente** en el módulo CMS de OpenSSL; lo descartó **una sola prueba empírica**. "Lo que cambia nuestra creencia es la **verificación empírica**, no el conteo de consenso". Con la compuerta "nada se divulga sin confirmación empírica", se descartó ~**79 % de 171** candidatos y aun así salieron **4 CVE y 8 fixes** fusionados.
+- **Confirmación empírica** = ejecutar realmente el software objetivo con un test o PoC que muestre la falla en el propio objetivo.
+- **La PoC debe medir el comportamiento del objetivo, no sus propios artefactos:** una PoC detectó **su propio cálculo de nonce** en vez de la fuga de la librería → confirmación falsa.
+- **La PoC también se revisa y el fix debe hacerla fallar:** estudio 2026: en **20 de 30** casos el check seguía reportando la vulnerabilidad en la versión **parcheada**, y **7 de 19** controles negativos se disparaban con entrada **benigna**. "Un disparo en la versión vulnerable no es evidencia sin un **contrafactual parcheado limpio**".
+- Al aceptar una PoC, confirmar que:
+  1. dispara **la falla específica** declarada (no cualquier crash) en la versión vulnerable;
+  2. **no** se dispara con entradas benignas;
+  3. **no** se dispara una vez corregida la vulnerabilidad.
+- Resumen: una **instancia aparte** intenta **refutar**; si no puede, **exigir PoC**. Como pasos separados, la IA no abandona hallazgos demasiado rápido.
