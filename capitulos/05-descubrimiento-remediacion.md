@@ -356,3 +356,22 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
   - **Atender y remediar** vulnerabilidades **sin demora**.
   - Aplicar **pruebas y revisiones de seguridad** efectivas y periódicas.
 - Curso relacionado: *Understanding the EU Cyber Resilience Act (CRA)* (**LFEL1001**).
+
+## 5.10 Publicar y desplegar
+- Un fix que solo está en la máquina del desarrollador **no ayuda a nadie**: hay que **publicarlo y desplegarlo**.
+- Anthropic: publicar fixes de seguridad **lo más rápido posible**, facilitar las actualizaciones y **insistir** con quienes usan versiones vulnerables.
+- Optimizar el proceso de release; **verificar firma digital** de las actualizaciones; que el propio proceso de actualización **no sea una vulnerabilidad**.
+- **Patch diffing:** comparar la versión corregida con la anterior para deducir la vulnerabilidad. La IA lo hizo **rápido y barato**:
+  - Claude Mythos Preview: **8 exploits** de ejecución de código a partir de **18 parches** de Firefox (el primero en **menos de una hora**); **8 cadenas** de escalada de privilegios de **21** vulnerabilidades del kernel de Windows.
+  - "Un solo operador puede convertir **un mes de parches en exploits en una tarde**, por unos miles de dólares y sin experiencia especializada."
+  - El esquema típico (releases mensuales, despliegues escalonados de semanas, retraso entre canales) **ya no sirve**.
+- En la práctica:
+  1. **Minimizar el tiempo entre que el fix es público y el release**: desarrollar en privado (fork privado o *security advisory* privado) y publicar **fix + release + advisory juntos**.
+  2. **Publicar fixes para todas las versiones soportadas a la vez** (si no, el primer fix enseña a atacar la otra rama).
+  3. **Acortar el ciclo de release** de seguridad (Mozilla pasó sus *dot releases* de **mensuales a ~semanales**).
+  4. **Facilitar y acelerar** la actualización a los usuarios.
+- Parchear rápido **no basta**: lo duradero es **atacar la oferta de bugs** (migrar componentes críticos a lenguajes **memory-safe como Rust**, mitigaciones que eliminan clases enteras de exploits) → sección "Endurecer".
+- **Avisar a los usuarios:** publicar un **security advisory** (qué es, versiones afectadas, versión que lo corrige, qué hacer) y, si corresponde, un **CVE** para que las herramientas alerten.
+- Redactar advisories puede ser cuello de botella → usar IA para borradores de release notes, advisories y CVE, **con revisión humana** (Chrome automatiza release notes y descripciones CVE).
+- Los consumidores también deben **aceptar actualizaciones rápido**: procesos para probar y proponer/aplicar automáticamente; solo manual no alcanza. Humanos al mando, apoyados por automatización.
+- **Cooldowns de dependencias** (esperar unos días antes de adoptar un release para detectar uno malicioso) normalmente aplican a actualizaciones **no de seguridad**: por defecto, el cooldown de **Dependabot** y el `minimumReleaseAge` de **Renovate** **no retrasan** las de seguridad.
