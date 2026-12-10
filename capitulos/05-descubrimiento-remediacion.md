@@ -85,3 +85,11 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
   - **GitHub** (mayo 2026) exige **PoC funcional con impacto de seguridad demostrado**; acepta investigación con IA, pero hay que **validar antes de enviar**.
 - Lección: publicar una **política de reporte clara** (ej.: **SECURITY.md**) que diga qué evidencia se exige (entrada reproducible), que los reportes deben validarse antes de enviarse y que se aceptan reportes con IA que cumplan. Si hay recompensas, vigilar si atraen envíos de bajo esfuerzo.
 - Guía: CISA, *Establishing a Coordinated Vulnerability Disclosure Program*.
+
+**5.3** — ¿Qué debe decir la política de reporte de vulnerabilidades de un proyecto sobre los reportes asistidos por IA?
+- a) Rechazar todo reporte que haya usado IA, porque casi siempre son falsos positivos.
+- b) Aceptar los reportes generados por IA tal cual, porque los modelos modernos rara vez reportan vulnerabilidades falsas.
+- c) Ofrecer recompensas mayores a los reportes hechos con IA, porque atraen reportes mejor validados.
+- d) Exigir una entrada reproducible y validación previa por parte del reportante humano, y aceptar los reportes que cumplan ese nivel.
+
+<details><summary>Respuesta</summary>d)</details>
