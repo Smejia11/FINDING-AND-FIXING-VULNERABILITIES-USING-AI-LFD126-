@@ -261,3 +261,16 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - Muy útil: que la IA **escriba tests para los fixes**. **Chrome** usa agentes que escriben tests y aseguran que funcionen en todas las plataformas y configuraciones **antes** de que un desarrollador revise → ahorra **hasta semanas** de trabajo.
 - Ejecutar la **PoC validada contra la versión corregida** y confirmar que **ya no funciona**.
 - Luego un **agente aparte prueba variaciones de la PoC**: un fix que solo bloquea la entrada exacta de la PoC **no es un fix completo**.
+
+### Revisión humana del fix
+- La revisión con IA es un buen primer filtro, pero los fixes requieren **revisión humana experta** (a menudo son incompletos, añaden vulnerabilidades o rompen funcionalidad).
+- **Problemas comunes a vigilar:**
+  1. **Corrige solo la instancia, no la causa raíz:** parches enfocados en las consecuencias inmediatas, sin ver la aplicación y el flujo completos (Rogers).
+  2. **No adapta el fix ni reutiliza lo existente:** ej.: crea su propia función de sanitización cuando el equipo quiere usar **su librería existente** → hay que rehacerlo. Duplicar código es "más fácil" para la IA, pero es una **pesadilla de mantenimiento**.
+  3. **Agrega dependencias que no existen o no son las que crees:**
+     - **"Slopsquatting":** atacantes registran los nombres alucinados y esperan a que alguien los instale → confirmar que el paquete es el **real** y que **hace falta**.
+     - 2025 (576.000 muestras, 16 LLM): paquetes alucinados **≥5,2 % en modelos comerciales** y **21,7 % en open source**.
+     - 2026 (5 modelos nuevos): **4,62 %–6,10 %**; DeepSeek V3.2 (open-weight) **5,89 %** → el open-weight mejoró muchísimo, los cerrados siguieron igual; "compresión de un orden de magnitud, pero **no la desaparición de la amenaza**".
+     - Otro estudio 2026: **0 alucinados** en 1.134 snippets de Python con librerías comunes, pero **todos los modelos** inventaron paquetes con librerías de nicho o inexistentes.
+     - Se espera que **siga bajando, pero no que desaparezca**.
+- Un fix de IA equivocado **no es inútil**: puede ayudar a **entender cuál era el problema** y orientar a los desarrolladores hacia la solución correcta.
