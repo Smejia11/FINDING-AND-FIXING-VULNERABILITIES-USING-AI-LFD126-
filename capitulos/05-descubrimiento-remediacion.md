@@ -249,3 +249,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - d) Que un desarrollador reproduzca la vulnerabilidad a mano en producción.
 
 <details><summary>Respuesta</summary>a)</details>
+
+## 5.8 Verificar los fixes
+- Verificar sirve para fixes humanos o de IA, pero es **especialmente importante con código de IA**.
+- **Incluso una IA muy buena escribe código vulnerable**: puede ser buena **encontrando** vulnerabilidades y aun así **escribir** código con muchas.
+- Motivo: la IA se entrenó con **mucho software inseguro**, y es difícil que haga algo contrario a sus datos de entrenamiento.
+- La IA moderna es **probabilística**: es difícil predecir exactamente qué generará.
