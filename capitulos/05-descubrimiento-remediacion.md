@@ -62,3 +62,11 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - d) Porque los guardrails impiden producir una PoC, así que siempre hace falta un segundo agente sin restricciones.
 
 <details><summary>Respuesta</summary>b) — el agente combinado se autocensura.</details>
+
+**5.2** — ¿Qué lista de vulnerabilidades se recomienda para un sistema general que no es ni web ni agéntico, como un dispositivo IoT?
+- a) OWASP Top 10 (aplicaciones web)
+- b) OWASP Top 10 for Agentic Applications
+- c) CWE Top 25
+- d) Catálogo de controles NIST SP 800-53
+
+<details><summary>Respuesta</summary>c)</details>
