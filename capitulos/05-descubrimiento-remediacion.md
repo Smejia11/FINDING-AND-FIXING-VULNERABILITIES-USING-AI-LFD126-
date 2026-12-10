@@ -288,3 +288,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
   2. Un **harness de fuzzing** para el código implicado, si es del tipo que el fuzzing maneja bien (ej.: **parsers**).
   3. Un cambio de **hardening o de API** que haga **imposible o improbable toda la clase** de vulnerabilidad.
 - La IA puede ayudar a implementarlos. Principio: **si algo es importante, imponerlo con mecanismos deterministas**, no confiar en que la IA lo note cada vez.
+
+### Quiz (verificar)
+**5.8** — Aplicaste un fix y la PoC validada ya no funciona contra el código corregido. ¿Qué haces después?
+- a) Cerrar el hallazgo, porque que la PoC ya no funcione demuestra que está corregida.
+- b) Volver a ejecutar la IA que encontró la falla y tomar un resultado limpio como prueba de que el fix es completo.
+- c) Hacer que un agente aparte pruebe variaciones de la PoC, porque el fix podría bloquear solo la entrada exacta y no la vulnerabilidad de fondo.
+- d) Quitar la PoC de la suite de tests para que no revele detalles del exploit.
+
+<details><summary>Respuesta</summary>c)</details>
