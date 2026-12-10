@@ -193,3 +193,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - d) El lenguaje de programación; volver a identificarlo a mano antes del triage.
 
 <details><summary>Respuesta</summary>b)</details>
+
+## 5.7 Corregir vulnerabilidades
+- Encontrar vulnerabilidades **no sirve de nada** si no se corrigen; si no se corrigen con eficiencia, la carga se vuelve inmanejable.
+- **Chrome:** enorme aumento de correcciones de bugs en 2026 (vs. 2024–2025) por reportes de defectos descubiertos con IA.
+- **Firefox:** **423 bugs de seguridad** corregidos en las versiones de **abril 2026** (271 anunciados antes + 41 externos + 111 internos).
+- Un navegador es el **peor caso** (mucha funcionalidad + interactúa con sitios maliciosos), pero muestra que la IA encuentra muchas fallas que pasarían desapercibidas → hay que estar listo para **corregir muchas más que antes**.
