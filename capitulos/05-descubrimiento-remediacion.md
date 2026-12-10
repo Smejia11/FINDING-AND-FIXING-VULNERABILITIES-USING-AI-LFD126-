@@ -105,3 +105,11 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - **Distinto:** clases de vulnerabilidad diferentes en el mismo archivo; variables distintas llegando a sinks distintos; dos bugs independientes en un mismo helper; el mismo check faltante en dos endpoints pero **cada uno requiere su propio fix**.
 - Con PoC + parche candidato: si **el parche de uno desarma las PoC de otros**, probablemente comparten causa raíz.
 - **Si no está claro que sea duplicado, validarlo por separado**; con más información será más fácil decidir.
+
+**5.4** — ¿Cuál de estos casos debería tratarse probablemente como hallazgos distintos y no como duplicados?
+- a) La misma vulnerabilidad en varios call sites que vienen de una sola causa raíz.
+- b) Una protección global faltante (ej.: check de autenticación) reportada por cada endpoint afectado.
+- c) Un defecto de causa raíz y una de sus consecuencias directas señalados juntos en el mismo camino.
+- d) El mismo check faltante en dos endpoints distintos, donde cada uno requiere su propio fix.
+
+<details><summary>Respuesta</summary>d)</details>
