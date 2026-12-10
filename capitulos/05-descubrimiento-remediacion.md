@@ -127,3 +127,21 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - Desde la seguridad, es mejor **considerarlo vulnerabilidad aunque otra contramedida lo hubiera impedido**.
   - **Firefox** lo cuenta como vulnerabilidad aunque el sandbox hubiera evitado la explotación: los atacantes reales **encadenan varios exploits** para atravesar capas de mitigación.
   - Pero se **priorizan** las que sí atraviesan las contramedidas existentes.
+
+### Definir la prueba requerida
+Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hallazgo como vulnerabilidad.
+1. **Estándar de oro: PoC** = demostración con una entrada concreta que un adversario podría enviar y que hace que el sistema incumpla sus requisitos de seguridad.
+   - Muchos proyectos aceptan como suficiente **provocar ejecución anormal** (crash, error de memoria, violación de sanitizer). **Firefox** clasifica como vulnerabilidad alta los síntomas predecibles (use-after-free, out-of-bounds reportados por **AddressSanitizer**) y asume que cualquiera puede ser explotable → menos falsos negativos y más recursos para encontrar y corregir.
+   - Algunas IA tienen **guardrails que les impiden crear PoC** → inútiles para eso.
+   - Si creas una PoC, **ponla en sandbox**.
+2. Un proyecto puede aceptar como evidencia una **descripción general** de cómo explotarla, sin detalles.
+3. A largo plazo vale la pena **corregir defectos aunque no haya PoC** (otra IA podría explotarlos); el triage prioriza primero los que se sabe que son explotables.
+4. **Niveles de evidencia (de más débil a más fuerte):**
+   1. Una entrada provoca **comportamiento anormal** (crash, error de sanitizer).
+   2. La entrada **viola una propiedad de seguridad específica** (un test lo comprueba).
+   3. Un atacante obtiene **una capacidad concreta** en un sistema desplegado realista (ejecución de código, leer/escribir archivos, saltar autenticación), quizá encadenando defectos.
+   4. Lo logra **de forma confiable** → **exploit funcional**.
+   - Antiproof: **proof of vulnerability** = test ejecutable con un *bug oracle* (ej.: asserts) que muestra la violación de una propiedad de seguridad **aislada**; **proof of exploitability** = test de extremo a extremo que demuestra una capacidad del atacante en un **sistema desplegado**.
+   - Firefox acepta incluso el **nivel 1** como vulnerabilidad de severidad alta.
+   - **Lo inverso no aplica:** "no lograr una PoC funcional **no prueba** que sea falso positivo".
+- Validar suele incluir que **una IA revise los hallazgos**. Un modelo más fuerte ayuda, pero no garantiza: con Mythos Preview el juicio fue "más irregular que el descubrimiento"; rechazaba mejor los falsos positivos, pero a veces **perdía verdaderos positivos** cuando la evidencia no cumplía formalmente sus criterios.
