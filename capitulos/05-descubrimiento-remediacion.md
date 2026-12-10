@@ -255,3 +255,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - **Incluso una IA muy buena escribe código vulnerable**: puede ser buena **encontrando** vulnerabilidades y aun así **escribir** código con muchas.
 - Motivo: la IA se entrenó con **mucho software inseguro**, y es difícil que haga algo contrario a sus datos de entrenamiento.
 - La IA moderna es **probabilística**: es difícil predecir exactamente qué generará.
+
+### Revisar el fix primero con IA
+- Primer paso: que una **IA revise el fix**. "Haz que un **nuevo agente de descubrimiento** ataque el parche **como un atacante** para confirmar que es completo" (Yan y Dattani).
+- Muy útil: que la IA **escriba tests para los fixes**. **Chrome** usa agentes que escriben tests y aseguran que funcionen en todas las plataformas y configuraciones **antes** de que un desarrollador revise → ahorra **hasta semanas** de trabajo.
+- Ejecutar la **PoC validada contra la versión corregida** y confirmar que **ya no funciona**.
+- Luego un **agente aparte prueba variaciones de la PoC**: un fix que solo bloquea la entrada exacta de la PoC **no es un fix completo**.
