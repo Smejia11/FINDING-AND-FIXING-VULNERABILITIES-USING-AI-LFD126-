@@ -162,3 +162,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
   2. **no** se dispara con entradas benignas;
   3. **no** se dispara una vez corregida la vulnerabilidad.
 - Resumen: una **instancia aparte** intenta **refutar**; si no puede, **exigir PoC**. Como pasos separados, la IA no abandona hallazgos demasiado rápido.
+
+### Quiz (validación)
+**5.5** — ¿Por qué Firefox considera un defecto como vulnerabilidad aunque una contramedida existente (ej.: sandbox) hubiera impedido su explotación?
+- a) Porque una medida de defensa en profundidad es por definición una protección adicional, no requerida; depender de ella reduce las capas que el atacante debe superar.
+- b) Porque su modelo de amenazas asume que los usuarios terminarán desactivando todos los sandboxes.
+- c) Porque la Cyber Resilience Act (CRA) de la UE obliga legalmente a reportar todo defecto, sea explotable o no.
+- d) Porque la IA no detecta bien qué contramedidas están activas, así que trata todo defecto como máximamente grave.
+
+<details><summary>Respuesta</summary>a)</details>
