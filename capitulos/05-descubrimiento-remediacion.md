@@ -205,3 +205,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - Antes: se reportaba y el proyecto corregía. Ahora, con proyectos **inundados** de reportes, solo reportar suele ayudar poco.
 - Si se usó IA, muchos esperan **PoC (que demuestre que es vulnerabilidad) + fix específico propuesto**.
 - "Cualquiera puede abrir un issue, presumir e irse. **Nosotros llegamos con los parches**", y además tests, harnesses de fuzzing, escaneo de seguridad en CI, herramientas de cadena de suministro, correcciones y funcionalidades pendientes.
+
+### Asignar la corrección
+- Un fix solo se desarrolla si **alguien está asignado** (tácita o explícitamente).
+- En proyectos pequeños es obvio; en grandes, **hasta asignar puede ser abrumador**.
+- Proyectos grandes: **asignación automática** para el "tsunami" de reportes: enrutar al **componente y dueño humano** correctos (Chrome). No hace falta que sea complejo: **una IA suele poder estimarlo**.
+- Tener un **proceso de transferencia** si la asignación es errónea o la persona está saturada.
