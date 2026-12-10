@@ -171,3 +171,16 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - d) Porque la IA no detecta bien qué contramedidas están activas, así que trata todo defecto como máximamente grave.
 
 <details><summary>Respuesta</summary>a)</details>
+
+## 5.6 Triage (priorizar)
+- Si no se puede corregir todo de inmediato, **priorizar** lo más importante. Mejor **después de validar**; si la validación está saturada, hacer algo de triage antes.
+- Es una **decisión de riesgo**: **probabilidad × impacto**.
+  - **Probabilidad:** precondiciones y qué necesita el atacante. Remota y sin autenticación > local y autenticada.
+  - **Impacto:** **RCE** = impacto extremo (el atacante puede hacer casi cualquier cosa); revelar info pública o sin importancia = bajo.
+- Sistemas de **severidad**: la IA **no es buena estimándola** (se pasa por arriba y por abajo) → si importa, **revisión humana**.
+- Hacerlo más confiable: darle **el modelo de amenazas** y que responda preguntas concretas **antes** de asignar severidad (Yan y Dattani):
+  - **Alcanzabilidad** (¿se llega desde un punto de entrada real?), **control del atacante** (¿la entrada no confiable llega intacta?), **precondiciones** (¿config no por defecto, ventana de tiempo estrecha?), **autenticación**, **lectura vs. escritura**, **radio de impacto** (¿a quién afecta?).
+  - **0 precondiciones + remoto sin autenticación → crítica/alta. 1–2 precondiciones o camino autenticado → media. 3+ o solo local → baja.** Ajustar al sistema.
+  - Revisar la evidencia primero evita que el modelo **se ancle en la clase de bug** ("es SQL injection, entonces crítica") e infle la severidad.
+- La IA **encadena defectos**: algo que parece inexplotable puede volverse grave combinado. Priorizar lo más peligroso, pero **no ignorar** los demás defectos; corregirlos según recursos.
+- **No asumir que seguirá desconocida:** muchas personas con herramientas de IA similares encuentran los mismos bugs a la vez. Equipo de seguridad del kernel Linux: aparecen "simultáneamente en varios investigadores, **a menudo el mismo día**".
