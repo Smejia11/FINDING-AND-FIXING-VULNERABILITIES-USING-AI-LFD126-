@@ -118,3 +118,12 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - **Vulnerabilidad** = defecto que un atacante puede explotar para violar un requisito de seguridad. **Hallazgo** = solo una vulnerabilidad *potencial*; no todos los hallazgos (de IA o de humanos) son reales.
 - Validar = determinar **de forma independiente** si el hallazgo es: (1) una **vulnerabilidad**, (2) un **defecto pero no vulnerabilidad**, o (3) **ninguno**.
 - Aunque no sea defecto, puede sugerir mejoras futuras; aquí el foco es si es vulnerabilidad.
+
+### Definir qué es una vulnerabilidad
+- Clave para validar: **modelo de amenazas y/o requisitos de seguridad** (si no, no se sabe si algo es de seguridad) + **infraestructura de validación** (una forma de ejecutar pruebas para confirmar o refutar).
+- Decisión importante: ¿desactivar o ignorar las **contramedidas de defensa en profundidad** al validar?
+  - Ejemplo de contramedida: el **sandboxing de procesos del propio software** (distinto del sandbox de la IA).
+  - Un mecanismo es defensa en profundidad solo si es una medida **adicional**, no una requerida.
+- Desde la seguridad, es mejor **considerarlo vulnerabilidad aunque otra contramedida lo hubiera impedido**.
+  - **Firefox** lo cuenta como vulnerabilidad aunque el sandbox hubiera evitado la explotación: los atacantes reales **encadenan varios exploits** para atravesar capas de mitigación.
+  - Pero se **priorizan** las que sí atraviesan las contramedidas existentes.
