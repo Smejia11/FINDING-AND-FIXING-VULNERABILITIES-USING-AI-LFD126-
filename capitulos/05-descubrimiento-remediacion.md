@@ -29,3 +29,27 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - Separar identificación y validación **aumenta la probabilidad de encontrar vulnerabilidades**.
 - "¿Este código tiene un bug?" y "¿puede un atacante alcanzarlo desde fuera?" son **dos preguntas distintas**; el modelo responde mejor cada una por separado porque cada una es más **estrecha** (Bourzikas).
 - El **descubrimiento** debe encontrar todas las posibles, incluso las improbables; la **verificación** debe excluir las no explotables. Si un agente hace ambas en el mismo paso, puede **autocensurarse** y descartar verdaderos positivos explotables (Yan y Dattani).
+
+### Ayudar a identificar hallazgos
+- **Dar herramientas:** búsqueda y lectura de código, herramientas de seguridad; preguntarle a la IA qué necesita; darle Python o similares para que **escriba sus propias herramientas**.
+- **Herramientas tradicionales + IA para el triage:** análisis estático (código o binarios) y dinámico (fuzzers, escáneres web). Son rápidas y **deterministas**, pero dan falsos positivos y suele haber **backlog** de alertas.
+  - Tratar cada alerta no-IA como **un hallazgo a validar**.
+  - Estudio 2026: agentes LLM bajaron los FP en OWASP Benchmark de **>92 % a 6,3 %**, pero **descartaron 22,25 % de vulnerabilidades reales** (>50 % en criptografía débil) → la supresión de FP **no debe automatizarse por completo**.
+  - Usar la IA para **priorizar** qué revisar primero, **no para descartar en silencio**; confirmar el FP (ej.: con un humano) antes de suprimir.
+- **Priorizar código preocupante:** el que parsea entradas no confiables, aplica autenticación/autorización o es alcanzable desde internet. Firefox enfoca el escaneo en archivos/funciones según juicio humano + señales automáticas.
+- **Vulnerabilidades del lenguaje/framework**, prácticas inseguras, manejo de parámetros, variables y flujo de datos.
+- **Analizar y agrupar bugs pasados:** listar clases de vulnerabilidad; ver si cada fix fue completo y se aplicó en todos lados; buscar problemas similares. Un equipo halló **3 explotables en una hora**: "qué se ha explotado antes" es un atajo más fácil que "encuéntrame vulnerabilidades".
+- **Listas "top":** la mayoría de fallas son **variantes de patrones conocidos**.
+  - Web → **OWASP Top 10** (+ capítulos de **OWASP ASVS** como checklist).
+  - Agéntica → **OWASP Top 10 for Agentic Applications 2026**.
+  - Todo lo demás (incluido IoT) → **CWE Top 25**.
+- **Fallas "en las costuras":** un componente confía en que otro haga algo y ningún test lo verifica (ej.: librería que no filtra headers aunque su spec lo exige).
+- **Transiciones y flujos de estado:** login/reautenticación, refresh/expiración de tokens, logout/revocación, cambios de rol, reintentos, recuperación, concurrencia → pedir a la IA las **invariantes de seguridad** y buscar caminos que las violen.
+- **Incluir bugs no-seguridad importantes** (crashes, fallos graves, inestabilidad): pueden ser explotables. Rogers: su política más exitosa fue "**encuentra todos los bugs, aunque no sean vulnerabilidades**". Buscar código que no se comporta como dicen docs o comentarios.
+- **Desactivar algunos mecanismos de hardening** al buscar (y validar), para que el hardening sea una defensa en profundidad **adicional**.
+- Incluir info de **configuración, dependencias, despliegue** y cómo se combinan los componentes: muchas fallas no son defectos obvios del código.
+- **Enfocarse en archivos o funciones específicos**; muchos primero piden a la IA identificar los "más importantes".
+- **Nivel de prescripción (nov 2026):** con modelos frontera, prompts muy prescriptivos (checklists largos) pueden **reducir la creatividad** y dar menos bugs nuevos (Yan y Dattani); otros no lo ven. Todos coinciden: **modelo de amenazas y herramientas son vitales**.
+- **Formato de salida definido:** reporte estructurado con campos ordenados para que el razonamiento se construya (justificación, hallazgo, impacto, severidad…). Pedir mucho detalle: descripción, archivos, líneas, entrada y configuración que lo disparan, URLs.
+- **PoC: pedirla si se puede, pero no es obligatoria**; reportar el hallazgo aunque no haya PoC (no prefiltrar demasiado pronto).
+- **Procedencia:** revisión del código analizado, entorno y configuración, la invocación que produjo la evidencia y los supuestos del modelo de amenazas → reproducir, saber si sigue aplicando tras cambios y distinguir **evidencia observada** de **explicación generada por IA** (SARIF 2.1.0).
