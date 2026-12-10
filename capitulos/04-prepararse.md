@@ -203,6 +203,11 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 - Automatizar reportes y PRs de actualización con CI.
 - **Actualizar suele ser más seguro y barato** que demostrar que la vulnerabilidad no es explotable.
 - Evaluar también las dependencias y reportar aguas arriba (upstream).
+- Las dependencias recibirán **análisis de seguridad inicial con IA** → es probable que aparezcan vulnerabilidades en ellas.
+- Herramientas que detectan actualizaciones, **priorizan las de seguridad** y abren PRs que corren el CI/CD; algunas actualizaciones pueden ser totalmente automáticas.
+- Usar la IA para instalar y configurar estas herramientas (trabajo rutinario).
+- Demostrar que una vulnerabilidad de dependencia no es explotable es difícil porque el software moderno es muy dinámico. Una vez actualizada, **queda corregida** y el proyecto está mejor preparado para futuras fallas de esa dependencia.
+- Se puede evaluar solo el código **propio (first party)** o también las dependencias → **se recomienda evaluar las dependencias** (resultados más completos) y reportar lo encontrado, idealmente **asociándose** con los proyectos más importantes para ti.
 
 ## Para el quiz
 - Modelos baratos primero; los capaces para lo difícil.
