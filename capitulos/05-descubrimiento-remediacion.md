@@ -16,3 +16,10 @@ Con la preparación lista, toca encontrar y corregir vulnerabilidades.
 
 ### Ciclo
 Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Corregir → Verificar → Reportar → Publicar y desplegar → Repetir
+
+## 5.2 Identificar hallazgos
+- Apuntar un agente genérico a un repo y pedirle "encuentra vulnerabilidades" **puede funcionar** (sobre todo si el código nunca se analizó con IA o el modelo es muy bueno), pero suele dar **poca cobertura** en código grande y hallazgos poco valiosos.
+- Mejor: un **proceso más amplio alrededor de la IA** que la mantenga enfocada (muchas herramientas especializadas lo hacen), sobre todo con modelos menos capaces.
+- **Contexto:** la ventana de un solo agente se llena si intenta hacer demasiado; además, el exceso de información irrelevante lo confunde → mejor **seleccionar y enfocarse repetidamente en un tema concreto**.
+- **Rendimiento (throughput):** en vez de un solo agente a tope, **varios agentes en paralelo**; si no, tarda más y no profundiza en cada posible problema.
+- Cobertura: **muchos agentes con preguntas acotadas + deduplicar después**, en vez de pedirle a un solo agente que sea exhaustivo (Bourzikas, Cloudflare).
