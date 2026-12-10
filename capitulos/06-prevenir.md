@@ -29,3 +29,21 @@
 - d) La mayoría de los grandes proyectos open source prohibieron todo resultado de IA en todos los casos.
 
 <details><summary>Respuesta</summary>c)</details>
+
+## 6.3 Evaluar merge/pull requests
+- Hecho por IA o por humanos, **buscar vulnerabilidades en cada PR/MR**.
+  1. Que **IA y un humano** revisen el cambio **antes incluso de enviarlo**.
+  2. Herramientas que escanean y reportan PR/MR (cap. 3); algunas especializadas, ej.: **Sashiko** (kernel Linux).
+  3. Aplicar evaluaciones de seguridad automatizadas de forma consistente, incluidos agentes LLM (CSA).
+  4. "**Todo código (humano o IA) debe pasar una revisión de seguridad con LLM antes del merge**" (CSA).
+- **Cuidado con agentes de IA en CI/CD sobre cambios propuestos:** si el contribuidor no es confiable, **título, descripción, comentarios, mensajes de commit y código** los controla el atacante → **inyección de prompts**.
+- Casos reales:
+  - **PromptPwnd** (Aikido, 2025): workflows de GitHub Actions y GitLab CI/CD metían datos de issues, PRs o commits no confiables en prompts de agentes; **al menos 5 empresas Fortune 500** afectadas.
+  - **2026 (Guan):** un título de PR malicioso, un comentario de issue o un **comentario HTML oculto** hicieron que **Claude Code Security Review**, **Gemini CLI Action** y **Copilot Agent** filtraran **API keys y tokens** del repo (¡una era una herramienta de revisión de seguridad!). Problema: herramientas poderosas (bash, git push, APIs) y secretos **en el mismo runtime** que procesa entrada no confiable.
+  - **s1ngularity** (2025): versiones comprometidas del paquete **Nx** ejecutaban los agentes CLI instalados (Claude, Gemini, Amazon Q) **con los permisos desactivados** (`--dangerously-skip-permissions`) para buscar secretos → primer caso conocido de **asistentes de IA convertidos en herramientas de ataque a la cadena de suministro**. → Usar **sandbox**.
+- **Buenas prácticas con cambios no confiables:**
+  1. **No dar secretos ni tokens con escritura** al agente. GitHub Actions no expone secretos a PRs de forks por defecto, pero algunos workflows lo hacen (ej.: trigger **`pull_request_target`**) → no hacerlo con agentes de IA.
+  2. **Mínimas herramientas** al agente revisor: leer código y generar un reporte; rara vez necesita shell, red o permisos de push/merge/editar issues.
+  3. Si necesita credenciales: **de corta duración y alcance mínimo**.
+  4. **Tratar la salida del agente como datos no confiables**: que no dispare acciones privilegiadas automáticamente → **compuerta humana**.
+  5. **Separar análisis de acción**: un agente de bajo privilegio analiza y reporta; otro proceso confiable (o un humano) decide.
