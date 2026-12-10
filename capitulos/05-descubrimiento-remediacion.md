@@ -220,3 +220,9 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
   1. **Mismo patrón:** otros call sites o copias del mismo código defectuoso.
   2. **Misma clase:** un código con una SQL injection suele tener **más** SQL injections.
 - **Actualizar el modelo de amenazas** con los hallazgos validados y los parches para **cerrar el ciclo**.
+
+### Cómo crear el fix
+- Se puede usar IA para el fix candidato, pero **no tiene que ser la misma IA** que encontró la falla (muchos descubren con un modelo caro, lento o restringido).
+- Otra IA puede ser mejor: no tiene los mismos problemas, puede usar la info detallada de antes y puede ser mejor en esa tarea.
+- **Trade-off:** el kernel de Linux dice que los fixes escritos **en la misma sesión** que encontró el bug suelen ser **mejores y más precisos** porque se conserva el contexto de razonamiento; pero ese contexto puede incluir **suposiciones incorrectas** del descubridor.
+- En cualquier caso: dar a la IA que corrige **la evidencia verificada** y **verificar el resultado**.
