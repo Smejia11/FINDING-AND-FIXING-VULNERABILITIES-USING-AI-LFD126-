@@ -274,3 +274,8 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
      - Otro estudio 2026: **0 alucinados** en 1.134 snippets de Python con librerías comunes, pero **todos los modelos** inventaron paquetes con librerías de nicho o inexistentes.
      - Se espera que **siga bajando, pero no que desaparezca**.
 - Un fix de IA equivocado **no es inútil**: puede ayudar a **entender cuál era el problema** y orientar a los desarrolladores hacia la solución correcta.
+
+### Aplicar los procesos de verificación habituales
+- Aplicar **todos** los procesos de siempre: **compuertas de revisión por pares**, **pipelines de CI/CD** y **reglas de protección de ramas**.
+- Estas salvaguardas organizacionales ayudan a mitigar la **complacencia individual** frente a las sugerencias de seguridad de la IA (Kholoosi, Le y Babar).
+- La tecnología ayuda, pero ahora **el cuello de botella es la capacidad humana** para hacer triage, reportar y diseñar y desplegar parches (Anthropic, *Project Glasswing: An Initial Update*).
