@@ -240,3 +240,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
   - 400 muestras, 40 rondas: **+37,6 % de vulnerabilidades críticas tras solo 5 iteraciones**.
   - Terraform (hasta 5 iteraciones con errores del validador): en **13,8 %** de escenarios un check de seguridad que pasaba **luego falló**; regresiones ligadas a **reescrituras grandes**; la mejora se estanca tras **~3 iteraciones**.
   - **Limitar iteraciones, preferir cambios pequeños y meter a un humano** si la IA no converge rápido.
+
+### Quiz (corregir)
+**5.7** — ¿Cuál es el primer paso de un enfoque guiado por pruebas antes de escribir un fix?
+- a) Escribir un test nuevo que falle con el código actual (defectuoso), luego implementar el fix y confirmar que el test pasa sin romper nada más.
+- b) Pedir a la IA tres fixes candidatos de inmediato y escribir los tests después.
+- c) Desactivar temporalmente la suite de tests existente.
+- d) Que un desarrollador reproduzca la vulnerabilidad a mano en producción.
+
+<details><summary>Respuesta</summary>a)</details>
