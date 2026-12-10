@@ -67,3 +67,12 @@
   - Una **"guía de hardening"** que el usuario debe aplicar tras instalar indica **valores por defecto inseguros**; esos pasos debieron aplicarse **antes del release**.
   - Si hace falta, una **"guía de relajación" (loosening guide)** que explique cómo desactivar mecanismos de seguridad en casos especiales y sus riesgos.
 - Ambos "deben convertirse en **práctica estándar, no en una aspiración**" (Five Eyes, 2026).
+
+### Quiz (seguro por defecto)
+**6.3** — ¿Qué significa "seguro por defecto" (secure-by-default)?
+- a) Las funciones de seguridad existen, pero hay que activarlas a mano tras leer una guía.
+- b) El software es seguro en su instalación por defecto, sin pasos extra de hardening.
+- c) Todo el código fuente se mantiene totalmente confidencial.
+- d) El software se actualiza solo, sin intervención del usuario.
+
+<details><summary>Respuesta</summary>b)</details>
