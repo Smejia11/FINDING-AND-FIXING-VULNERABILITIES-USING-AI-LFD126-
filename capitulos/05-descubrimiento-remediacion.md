@@ -211,3 +211,12 @@ Cada proyecto debe definir **qué nivel de prueba** exige para considerar un hal
 - En proyectos pequeños es obvio; en grandes, **hasta asignar puede ser abrumador**.
 - Proyectos grandes: **asignación automática** para el "tsunami" de reportes: enrutar al **componente y dueño humano** correctos (Chrome). No hace falta que sea complejo: **una IA suele poder estimarlo**.
 - Tener un **proceso de transferencia** si la asignación es errónea o la persona está saturada.
+
+### Crear tests y confirmar el problema de raíz
+- **Antes de corregir:** escribir un test que **falle con el código actual** → implementar el fix → confirmar que **el mismo test pasa** sin romper nada (= **TDD**). Sin test, el fix puede **regresar en silencio** y es difícil probar después que el bug era real.
+- El error ya ocurrió una vez; un test enfocado reduce la probabilidad de que **se repita**.
+- **Buscar la causa raíz:** los modelos tienden a corregir solo **un call site** → pedirles explícitamente identificar y corregir la causa raíz.
+- Luego buscar **variantes en dos niveles:**
+  1. **Mismo patrón:** otros call sites o copias del mismo código defectuoso.
+  2. **Misma clase:** un código con una SQL injection suele tener **más** SQL injections.
+- **Actualizar el modelo de amenazas** con los hallazgos validados y los parches para **cerrar el ciclo**.
