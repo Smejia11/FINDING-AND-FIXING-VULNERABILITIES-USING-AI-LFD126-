@@ -23,3 +23,9 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - **Contexto:** la ventana de un solo agente se llena si intenta hacer demasiado; además, el exceso de información irrelevante lo confunde → mejor **seleccionar y enfocarse repetidamente en un tema concreto**.
 - **Rendimiento (throughput):** en vez de un solo agente a tope, **varios agentes en paralelo**; si no, tarda más y no profundiza en cada posible problema.
 - Cobertura: **muchos agentes con preguntas acotadas + deduplicar después**, en vez de pedirle a un solo agente que sea exhaustivo (Bourzikas, Cloudflare).
+
+### Separar la identificación de la validación
+- **Hallazgo (finding)** = reporte de algo que *podría* ser vulnerabilidad; no lo es necesariamente porque no está claro si es explotable.
+- Separar identificación y validación **aumenta la probabilidad de encontrar vulnerabilidades**.
+- "¿Este código tiene un bug?" y "¿puede un atacante alcanzarlo desde fuera?" son **dos preguntas distintas**; el modelo responde mejor cada una por separado porque cada una es más **estrecha** (Bourzikas).
+- El **descubrimiento** debe encontrar todas las posibles, incluso las improbables; la **verificación** debe excluir las no explotables. Si un agente hace ambas en el mismo paso, puede **autocensurarse** y descartar verdaderos positivos explotables (Yan y Dattani).
