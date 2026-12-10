@@ -113,3 +113,8 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - d) El mismo check faltante en dos endpoints distintos, donde cada uno requiere su propio fix.
 
 <details><summary>Respuesta</summary>d)</details>
+
+## 5.5 Validar hallazgos
+- **Vulnerabilidad** = defecto que un atacante puede explotar para violar un requisito de seguridad. **Hallazgo** = solo una vulnerabilidad *potencial*; no todos los hallazgos (de IA o de humanos) son reales.
+- Validar = determinar **de forma independiente** si el hallazgo es: (1) una **vulnerabilidad**, (2) un **defecto pero no vulnerabilidad**, o (3) **ninguno**.
+- Aunque no sea defecto, puede sugerir mejoras futuras; aquí el foco es si es vulnerabilidad.
