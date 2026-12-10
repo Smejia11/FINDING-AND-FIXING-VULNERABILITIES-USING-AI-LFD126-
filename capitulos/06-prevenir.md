@@ -56,3 +56,14 @@
 - d) Los cambios no confiables obligan a usar una ventana de contexto mucho mayor y suben los costos.
 
 <details><summary>Respuesta</summary>a)</details>
+
+## 6.4 Seguro por diseño y seguro por defecto
+- Solo buscar y corregir vulnerabilidades una a una **no funciona a largo plazo** (los cambios futuros pueden reintroducir otras) → aplicar también **seguro por diseño** y **seguro por defecto**.
+- **Seguro por diseño (secure-by-design):** diseñar el software para que sea seguro **desde el inicio**.
+  - Limitar la **superficie de ataque** y aplicar **defensa en profundidad** (Five Eyes, 2026).
+  - Poner los controles de seguridad **donde el atacante no pueda saltárselos** (ej.: **en el servidor**, no solo en el cliente si el atacante controla el cliente). OWASP ASVS 5.0: **V2.2.2** (validación de entradas) y **V8.3.1** (autorización).
+- **Seguro por defecto (secure-by-default):** que el software sea seguro **por defecto al instalarlo**.
+  - La mayoría instala la configuración por defecto sin cambios → **la seguridad por defecto es la de la mayoría de las instalaciones**.
+  - Una **"guía de hardening"** que el usuario debe aplicar tras instalar indica **valores por defecto inseguros**; esos pasos debieron aplicarse **antes del release**.
+  - Si hace falta, una **"guía de relajación" (loosening guide)** que explique cómo desactivar mecanismos de seguridad en casos especiales y sus riesgos.
+- Ambos "deben convertirse en **práctica estándar, no en una aspiración**" (Five Eyes, 2026).
