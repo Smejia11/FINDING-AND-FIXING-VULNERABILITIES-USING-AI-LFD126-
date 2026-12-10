@@ -341,3 +341,18 @@ Tres tipos: a **quienes mantienen el componente**, a **autoridades** (si la ley 
 - d) Usó otro mecanismo (basado en FUSE) para montar medios no confiables, porque el kernel no soportaba esa propiedad.
 
 <details><summary>Respuesta</summary>d)</details>
+
+### Reportar a las autoridades
+- Algunas leyes exigen reportar a autoridades. Ejemplo: **Cyber Resilience Act (CRA) de la UE**, para **fabricantes** de productos con elementos digitales distribuidos en la UE y para **administradores (stewards) de software open source**.
+- La CRA distingue las vulnerabilidades **activamente explotadas** de las demás.
+  - Vulnerabilidad activamente explotada en software que mantienes, o **incidente grave** → requisitos estrictos para fabricantes desde el **2026-09-11**; **reporte inicial en 24 horas**.
+- La CRA **no exige** que el software no tenga vulnerabilidades desconocidas (no se puede corregir lo que no se conoce).
+- **Anexo I** exige, entre otros:
+  - Diseñar, desarrollar y producir con un **nivel adecuado de ciberseguridad según el riesgo**.
+  - Comercializarse **sin vulnerabilidades explotables conocidas**.
+  - **Configuración segura por defecto** (en general).
+  - Poder corregir vulnerabilidades mediante **actualizaciones de seguridad**.
+  - **Identificar y documentar** vulnerabilidades y componentes del producto.
+  - **Atender y remediar** vulnerabilidades **sin demora**.
+  - Aplicar **pruebas y revisiones de seguridad** efectivas y periódicas.
+- Curso relacionado: *Understanding the EU Cyber Resilience Act (CRA)* (**LFEL1001**).
