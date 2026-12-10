@@ -47,3 +47,12 @@
   3. Si necesita credenciales: **de corta duración y alcance mínimo**.
   4. **Tratar la salida del agente como datos no confiables**: que no dispare acciones privilegiadas automáticamente → **compuerta humana**.
   5. **Separar análisis de acción**: un agente de bajo privilegio analiza y reporta; otro proceso confiable (o un humano) decide.
+
+### Quiz (PR/MR)
+**6.2** — ¿Por qué es riesgoso revisar PRs de contribuidores no confiables con un agente de IA que tiene secretos del repositorio?
+- a) El texto que el atacante pone en el PR puede ordenarle al agente filtrar secretos u otras acciones maliciosas.
+- b) Los agentes revisores suelen aprobar cambios de contribuidores nuevos sin examinar el código.
+- c) Los secretos pasan a los datos de entrenamiento del modelo y pueden aparecer en respuestas posteriores.
+- d) Los cambios no confiables obligan a usar una ventana de contexto mucho mayor y suben los costos.
+
+<details><summary>Respuesta</summary>a)</details>
