@@ -124,3 +124,20 @@
 - **La resiliencia ya no es opcional:** recuperación rápida, parcheo con poca interrupción, contención sin parar el negocio. Con IA frontera, **la resiliencia es parte de la prevención**, no un extra.
 - **Probar continuamente los supuestos de seguridad:** controles fuertes en papel pueden fallar en la práctica (segmentación inconsistente, accesos privilegiados más amplios de lo esperado) → gestión de exposición **dinámica y basada en evidencia**.
 - **No hay que entrar en pánico:** todo esto ya era cierto antes de la IA; ahora importa más ejecutarlo. La IA **no puede crear vulnerabilidades donde no las hay**. Red Hat (Hellekson): el contexto vuelve inútiles muchos bugs; algunas "vulnerabilidades" de IA son bugs funcionales sin camino de explotación. → Muchas no serán significativas en tu contexto; **actuar rápido con las que sí lo son**.
+
+### Quizzes (hardening)
+**6.4** — ¿Por qué las medidas de hardening que solo hacen la explotación un poco más difícil son ineficaces frente a atacantes con IA?
+- a) La IA resuelve rápido y a gran escala los pasos tediosos, y así vence la fricción.
+- b) Los sistemas de IA siempre se niegan a atacar un sistema endurecido.
+- c) Esas medidas están prohibidas en cualquier despliegue en producción.
+- d) La IA no puede explotar ningún sistema endurecido, sin importar el tipo de hardening.
+
+<details><summary>Respuesta</summary>a)</details>
+
+**6.5** — ¿Por qué desactivar los mecanismos de hardening en ciertas evaluaciones?
+- a) Para facilitarle la tarea a la IA quitando todos los controles.
+- b) Porque el hardening interfiere con los datos de entrenamiento de la IA.
+- c) Para revelar defectos que el mecanismo de hardening, de otro modo, ocultaría.
+- d) Porque el hardening se considera obsoleto desde 2026.
+
+<details><summary>Respuesta</summary>c)</details>
