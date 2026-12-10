@@ -87,3 +87,16 @@
   - **Reescribir en un lenguaje memory-safe como Rust**; si afecta mucho el rendimiento, desactivar checks de memoria **selectivamente** donde no hagan falta y el rendimiento sea crítico.
   - **Mecanismos adicionales**: ej.: *OpenSSF Compiler Options Hardening Guide for C and C++*; el kernel Linux crea **APIs nuevas** (ej.: **`strscpy`**) para reducir vulnerabilidades de memoria.
 - **Medidas específicas de un programa**, a partir de lecciones aprendidas. **Mozilla:** varios reportes escapaban del sandbox de procesos con **prototype pollution** en el proceso padre privilegiado → en vez de corregirlos uno por uno, cambio de arquitectura: **congelar los prototipos por defecto**. En los logs vieron muchos intentos por esa vía, **frustrados por el diseño**.
+
+### Endurecer contra el encadenamiento
+- La IA hace el hardening **aún más importante**, porque a veces contrarresta el **encadenamiento** (combinar varios defectos en una vulnerabilidad explotable). Los humanos expertos ya lo hacían; la IA lo vuelve **mucho más barato y fácil**.
+- **Hardening confiable:** impide **de forma consistente** que ciertos defectos se vuelvan vulnerabilidades.
+- **Hardening no confiable:** solo lo hace **algo más difícil**; se puede eludir con **esfuerzo extra** (una tarea tediosa).
+- Ambos frenan a atacantes sin IA (un humano puede decidir que no vale la pena), pero **la IA reduce drásticamente ese esfuerzo**.
+- **Anthropic:** casi una docena de casos de **Mythos Preview encadenando 2, 3 y hasta 4 vulnerabilidades** para un exploit funcional en el kernel Linux. Las mitigaciones basadas en **fricción** y no en **barreras duras** se debilitan mucho: los modelos "muelen" los pasos tediosos rápido a gran escala.
+- **Usar hardening confiable**, ej.:
+  - **W^X**: una región de memoria es **escribible o ejecutable, no ambas** → impide sistemáticamente que escrituras no autorizadas se vuelvan ejecutables.
+  - **Consultas parametrizadas**: contrarrestan **SQL injection** de forma confiable.
+- **Hardening no confiable** es mucho más débil frente a la IA. Ej.: el **compilador JIT** de JavaScript hace dinámico e impredecible el layout de memoria (difícil para humanos), pero **Mythos Preview** encontró solo las primitivas de lectura/escritura y las encadenó en un **JIT heap spray**. Esas variaciones no se diseñaron como defensa, pero protegían porque costaba demasiado a los humanos.
+- **ASLR** (aleatorización del espacio de direcciones) es confiable **solo si**: (1) hay suficientes bits aleatorios para que la fuerza bruta sea impráctica y (2) el atacante no puede filtrar datos que revelen el valor aleatorio. A menudo **sí puede** → la IA vuelve a encadenar. **Seguir usándolo** (es fácil de activar), pero **no confiar solo en ASLR**.
+- El hardening sigue importando, pero hay que usar **mecanismos confiables**.
