@@ -53,3 +53,12 @@ Identificar → Hallazgos externos → Deduplicar → Validar → Triage → Cor
 - **Formato de salida definido:** reporte estructurado con campos ordenados para que el razonamiento se construya (justificación, hallazgo, impacto, severidad…). Pedir mucho detalle: descripción, archivos, líneas, entrada y configuración que lo disparan, URLs.
 - **PoC: pedirla si se puede, pero no es obligatoria**; reportar el hallazgo aunque no haya PoC (no prefiltrar demasiado pronto).
 - **Procedencia:** revisión del código analizado, entorno y configuración, la invocación que produjo la evidencia y los supuestos del modelo de amenazas → reproducir, saber si sigue aplicando tras cambios y distinguir **evidencia observada** de **explicación generada por IA** (SARIF 2.1.0).
+
+### Quiz (identificar hallazgos)
+**5.1** — ¿Por qué es mejor separar la identificación de hallazgos de su validación, en vez de pedirle a un solo agente que haga ambas?
+- a) Porque la ventana de contexto se llenaría al sostener ambas tareas, aunque combinarlas maximizaría los resultados.
+- b) Porque así no se detiene el análisis demasiado pronto: un agente combinado puede filtrar antes de tiempo verdaderos positivos que un verificador aparte confirmaría.
+- c) Porque separarlas facilita repartir agentes en paralelo, y esa es la razón principal de la mejora.
+- d) Porque los guardrails impiden producir una PoC, así que siempre hace falta un segundo agente sin restricciones.
+
+<details><summary>Respuesta</summary>b) — el agente combinado se autocensura.</details>
