@@ -190,6 +190,14 @@ Un **límite de confianza** es la línea donde los datos pasan de una zona que n
 
 <details><summary>Respuesta</summary>d)</details>
 
+**4.9** — ¿Por qué un test roto o un entorno de build comprometido es especialmente problemático en flujos de trabajo con IA?
+- a) Tiene poco efecto, porque la IA revisa dos veces su propio trabajo.
+- b) Un verificador de tareas roto puede aprobar una y otra vez resultados malos.
+- c) Solo afecta el rendimiento y nunca la corrección.
+- d) Los pipelines de CI/CD no tienen nada que ver con el trabajo de vulnerabilidades asistido por IA.
+
+<details><summary>Respuesta</summary>b)</details>
+
 ## 4.7 Actualización de dependencias
 - Casi todo el software es código reutilizado → hay vulnerabilidades en dependencias; encontrar un bug ya corregido en una actualización es esfuerzo perdido.
 - Automatizar reportes y PRs de actualización con CI.
